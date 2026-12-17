@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 비밀 값 / 로컬 설정
+.env
+.env.*
+.mcp.json
+.claude/settings.local.json
+
+# 앱 빌드 결과물 / 서명 키
+*.apk
+*.aab
+*.keystore
+*.jks
