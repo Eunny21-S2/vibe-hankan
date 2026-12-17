@@ -1,0 +1,108 @@
+/* 상품 card grid: 휴대폰 2열 → 넓은 화면 3열 */
+.product-list {
+  background: #fff;
+}
+
+.product-list-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.product-list-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 상품 card ---------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  background: #fff;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.product-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.product-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.product-card-category {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef7f2;
+  color: #2f8f6b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-card-name {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.product-card-price {
+  margin: auto 0 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.product-card-price span {
+  margin-left: 1px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 넓은 화면: 3열 */
+@media (min-width: 768px) {
+  .product-list-inner {
+    padding: 48px 16px 64px;
+  }
+
+  .product-list-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .product-card-body {
+    padding: 20px;
+  }
+}

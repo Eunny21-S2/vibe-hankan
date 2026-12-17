@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="수납 바구니 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#fbe9c6"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <path d="M140 150 q60 -70 120 0" fill="none" stroke="#c98d3d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M105 150 h190 l-20 120 a14 14 0 0 1 -14 12 h-122 a14 14 0 0 1 -14 -12 z" fill="#e2a95a"/>
+    <path d="M110 185 h180 M115 220 h170 M120 255 h160" stroke="#c98d3d" stroke-width="6"/>
+    <path d="M150 150 v130 M200 150 v130 M250 150 v130" stroke="#c98d3d" stroke-width="6" opacity="0.6"/>
+    <rect x="98" y="140" width="204" height="18" rx="9" fill="#c98d3d"/>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">수납 바구니</text>
+</svg>

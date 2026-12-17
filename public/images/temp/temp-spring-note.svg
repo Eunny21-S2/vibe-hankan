@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="스프링 노트 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#f8e1d8"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <rect x="125" y="80" width="150" height="205" rx="10" fill="#e9a58c"/>
+    <rect x="145" y="115" width="110" height="150" rx="6" fill="#fff"/>
+    <path d="M160 145 h80 M160 170 h80 M160 195 h80 M160 220 h55" stroke="#ead2c7" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#777" stroke-width="6" stroke-linecap="round">
+      <path d="M150 92 v-22"/><path d="M175 92 v-22"/><path d="M200 92 v-22"/><path d="M225 92 v-22"/><path d="M250 92 v-22"/>
+    </g>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">스프링 노트</text>
+</svg>

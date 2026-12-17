@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="밀폐용기 3종 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#e8f0f8"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <rect x="95" y="215" width="210" height="70" rx="12" fill="#cfe3f5" stroke="#7fb0e0" stroke-width="5"/>
+    <rect x="88" y="203" width="224" height="20" rx="8" fill="#5f95c9"/>
+    <rect x="120" y="150" width="160" height="52" rx="10" fill="#cfe3f5" stroke="#7fb0e0" stroke-width="5"/>
+    <rect x="114" y="140" width="172" height="17" rx="7" fill="#8fcfb3"/>
+    <rect x="148" y="95" width="104" height="44" rx="9" fill="#cfe3f5" stroke="#7fb0e0" stroke-width="5"/>
+    <rect x="142" y="86" width="116" height="15" rx="6" fill="#f4c96b"/>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">밀폐용기 3종</text>
+</svg>

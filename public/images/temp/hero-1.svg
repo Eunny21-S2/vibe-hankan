@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <!-- 임시 그림: hero 배경. 부드러운 색 면 + 단순한 도형, 글자 없음 -->
+  <rect width="1600" height="600" fill="#eef7f2"/>
+
+  <!-- 큰 색 면 -->
+  <path d="M900 0 H1600 V600 H760 Q840 420 800 260 Q770 110 900 0 Z" fill="#dcefe6"/>
+  <circle cx="1480" cy="90" r="190" fill="#fbe9c6" opacity="0.9"/>
+  <circle cx="60" cy="560" r="160" fill="#e3eefa" opacity="0.8"/>
+
+  <!-- 선반 '한 칸'들 (둥근 네모) -->
+  <rect x="1010" y="150" width="170" height="130" rx="22" fill="#ffffff" opacity="0.85"/>
+  <rect x="1200" y="150" width="170" height="130" rx="22" fill="#ffffff" opacity="0.85"/>
+  <rect x="1010" y="300" width="170" height="130" rx="22" fill="#ffffff" opacity="0.85"/>
+  <rect x="1200" y="300" width="170" height="130" rx="22" fill="#ffffff" opacity="0.85"/>
+
+  <!-- 칸 안의 단순한 도형 (생활잡화 느낌) -->
+  <rect x="1050" y="200" width="90" height="60" rx="10" fill="#f4c96b"/>
+  <circle cx="1285" cy="225" r="38" fill="#9cc9ee"/>
+  <rect x="1060" y="330" width="34" height="80" rx="10" fill="#e9a58c"/>
+  <rect x="1104" y="350" width="34" height="60" rx="10" fill="#8fcfb3"/>
+  <path d="M1240 410 L1285 330 L1330 410 Z" fill="#8fcfb3"/>
+
+  <!-- 작은 장식 도형 -->
+  <circle cx="930" cy="470" r="22" fill="#f4c96b" opacity="0.8"/>
+  <circle cx="1440" cy="480" r="14" fill="#9cc9ee"/>
+  <rect x="1420" y="250" width="40" height="40" rx="10" fill="#e9a58c" opacity="0.7" transform="rotate(15 1440 270)"/>
+  <circle cx="620" cy="80" r="12" fill="#8fcfb3" opacity="0.6"/>
+</svg>

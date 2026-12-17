@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="칫솔꽂이 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#dcefe6"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <g stroke-linecap="round">
+      <line x1="170" y1="200" x2="150" y2="85" stroke="#7fc4a4" stroke-width="12"/>
+      <rect x="136" y="70" width="20" height="38" rx="6" fill="#fff" transform="rotate(-10 146 89)"/>
+      <line x1="225" y1="200" x2="250" y2="95" stroke="#e9a58c" stroke-width="12"/>
+      <rect x="242" y="80" width="20" height="38" rx="6" fill="#fff" transform="rotate(13 252 99)"/>
+    </g>
+    <path d="M135 165 h130 l-12 110 a12 12 0 0 1 -12 10 h-82 a12 12 0 0 1 -12 -10 z" fill="#9fd3bb"/>
+    <rect x="128" y="158" width="144" height="16" rx="8" fill="#7fc4a4"/>
+    <circle cx="200" cy="225" r="14" fill="#fff" opacity="0.7"/>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">칫솔꽂이</text>
+</svg>

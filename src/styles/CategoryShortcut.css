@@ -1,0 +1,106 @@
+/* 카테고리 바로가기: 휴대폰에서도 4개가 한 줄에 보이게 */
+.category-shortcut {
+  background: #fff;
+}
+
+.category-shortcut-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.category-shortcut-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.category-shortcut-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  color: #222;
+  cursor: pointer;
+}
+
+.category-shortcut-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.category-shortcut-item:hover .category-shortcut-icon {
+  transform: translateY(-3px);
+}
+
+.category-shortcut-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #2f8f6b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.category-shortcut-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.category-shortcut-desc {
+  font-size: 12px;
+  color: #888;
+}
+
+/* 넓은 화면 */
+@media (min-width: 768px) {
+  .category-shortcut-inner {
+    padding: 48px 16px;
+  }
+
+  .category-shortcut-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .category-shortcut-list {
+    gap: 16px;
+  }
+
+  .category-shortcut-item {
+    padding: 20px 0;
+    background: #fafafa;
+  }
+
+  .category-shortcut-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .category-shortcut-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+}
