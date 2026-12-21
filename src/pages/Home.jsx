@@ -17,8 +17,8 @@ function Home() {
       <CategoryShortcut />
       {/* hero 의 '상품 보러 가기' 버튼이 베스트 섹션으로 이동한다 */}
       <ProductList id={PRODUCT_LIST_ID} title="베스트" products={bestProducts} />
-      <Guide />
       <ProductList id={NEW_PRODUCT_ID} title="신상품" products={newProducts} />
+      <Guide />
     </>
   )
 }

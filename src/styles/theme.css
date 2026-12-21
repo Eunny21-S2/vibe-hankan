@@ -32,6 +32,7 @@
   --text-xs: 12px;
   --text-sm: 14px;
   --text-md: 16px;
+  --text-price: 18px; /* 상품 가격 */
   --text-lg: 20px;
   --text-xl: 24px;
 
@@ -42,4 +43,7 @@
   --space-lg: 24px;
   --space-xl: 32px;
   --space-2xl: 48px;
+
+  /* ---------- 크기 ---------- */
+  --header-main-height: 60px; /* 스크롤해도 위에 남는 헤더 메인 줄 높이 */
 }

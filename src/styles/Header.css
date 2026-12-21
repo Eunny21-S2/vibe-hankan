@@ -1,8 +1,23 @@
 /* 한칸살림 헤더: 위 작은 줄(유틸) + 메인 줄(로고 / 카테고리 / 아이콘)
    분위기: 동네 생활잡화점처럼 깔끔하고 가볍게. 밝은 배경 + 아래쪽 얇은 선 */
 .header {
+  --header-util-height: 28px;
+
+  position: sticky;
+  top: calc(-1 * var(--header-util-height)); /* 유틸 줄 높이만큼 위로 숨고 메인 줄만 남는다 */
+  z-index: 10;
+  transition: box-shadow 0.2s;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* 스크롤을 내렸을 때 */
+.header.is-scrolled {
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.header.is-scrolled .header-util {
+  visibility: hidden; /* 숨은 메뉴가 Tab 키로 선택되지 않게 */
 }
 
 .header button {
@@ -28,6 +43,10 @@
 }
 
 /* ---------- 위 작은 줄: 유틸 메뉴 ---------- */
+.header-util {
+  height: var(--header-util-height);
+}
+
 .header-util ul {
   justify-content: flex-end;
   gap: 14px;
@@ -45,7 +64,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 60px;
+  min-height: var(--header-main-height);
 }
 
 /* .header button 규칙보다 우선하도록 .header 를 함께 쓴다 */
@@ -75,12 +94,12 @@
 
 .header-category ul {
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-xl);
   white-space: nowrap;
 }
 
 .header-category button {
-  padding: 18px 10px;
+  padding: 18px 0;
   font-size: 15px;
   font-weight: 600;
   border-bottom: 2px solid transparent;
@@ -139,12 +158,21 @@
   text-align: center;
 }
 
-/* ---------- 좁은 화면(휴대폰) ----------
-   한 줄에 다 들어가지 않으므로 카테고리를 메인 줄 아래로 내리고 옆으로 밀어서 본다 */
-@media (max-width: 899px) {
+/* 햄버거 버튼은 휴대폰에서만 보인다 */
+.header .header-menu-button {
+  display: none;
+}
+
+/* ---------- 태블릿(768~839px) ----------
+   간격 32px로는 한 줄에 다 들어가지 않아서 카테고리를 메인 줄 아래로 내린다 */
+@media (min-width: 768px) and (max-width: 839px) {
+  :root {
+    --header-main-height: 104px;
+  }
+
   .header-main {
     flex-wrap: wrap;
-    gap: 0 16px;
+    gap: 0 var(--space-md);
   }
 
   .header-icons {
@@ -156,11 +184,28 @@
     flex-basis: 100%;
   }
 
-  .header-category ul {
-    justify-content: flex-start;
+  .header-category button {
+    padding: 10px 0 12px;
+  }
+}
+
+/* ---------- 휴대폰(767px 이하) ----------
+   로고와 아이콘만 남기고, 메뉴는 햄버거 버튼 안(MobileMenu)으로 옮긴다 */
+@media (max-width: 767px) {
+  .header {
+    top: 0;
   }
 
-  .header-category button {
-    padding: 10px 10px 12px;
+  .header-util,
+  .header-category {
+    display: none;
+  }
+
+  .header-icons {
+    margin-left: auto;
+  }
+
+  .header .header-menu-button {
+    display: flex;
   }
 }

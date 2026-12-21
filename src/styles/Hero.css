@@ -9,7 +9,7 @@
 .hero-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 48px 16px 56px;
+  padding: var(--space-2xl) var(--space-md);
 }
 
 .hero-title {

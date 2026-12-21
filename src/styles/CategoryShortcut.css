@@ -20,7 +20,7 @@
 .category-shortcut-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -87,7 +87,7 @@
   }
 
   .category-shortcut-list {
-    gap: 16px;
+    gap: var(--space-lg);
   }
 
   .category-shortcut-item {
