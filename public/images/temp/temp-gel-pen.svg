@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="젤펜 3색 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#f8e1d8"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <g>
+    <path d="M130 235 h30 l-15 42 Z" fill="#444"/><rect x="130" y="85" width="30" height="152" rx="8" fill="#e08a6d"/>
+    <path d="M185 235 h30 l-15 42 Z" fill="#444"/><rect x="185" y="85" width="30" height="152" rx="8" fill="#7fb0e0"/>
+    <path d="M240 235 h30 l-15 42 Z" fill="#444"/><rect x="240" y="85" width="30" height="152" rx="8" fill="#6dbb9a"/>
+  </g>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">젤펜 3색</text>
+</svg>

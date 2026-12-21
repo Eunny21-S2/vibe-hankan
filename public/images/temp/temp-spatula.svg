@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="실리콘 주걱 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#e3eefa"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <g transform="rotate(20 200 190)">
+    <rect x="190" y="160" width="20" height="125" rx="10" fill="#5f95c9"/>
+    <rect x="160" y="70" width="80" height="105" rx="28" fill="#7fb0e0"/>
+    <rect x="178" y="90" width="12" height="55" rx="6" fill="#fff" opacity="0.6"/>
+  </g>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">실리콘 주걱</text>
+</svg>

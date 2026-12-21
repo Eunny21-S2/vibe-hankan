@@ -1,0 +1,45 @@
+/* 시안: 말랑한 욕실 타일
+   사이트 전체의 색과 글꼴은 이 파일에서만 바꾼다 */
+:root {
+  /* ---------- 시안 색 ---------- */
+  --color-primary: #3b7dd8; /* 주 색: 로고, 버튼, 강조 글자 */
+  --color-secondary: #e1eeff; /* 보조 색: 배지, 연한 배경 */
+  --color-bg: #fafbfd; /* 배경 색 */
+  --color-accent: #e85d75; /* 강조 색: 찜·장바구니 숫자 */
+  --color-sub-1: #fff3b0; /* Sub-Point 1: 카테고리 동그라미(수납) */
+  --color-sub-2: #d4f5e9; /* Sub-Point 2: 카테고리 동그라미(욕실) */
+
+  /* 주 색을 조금 어둡게: 버튼에 마우스를 올렸을 때 */
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 85%, black);
+  /* 강조 색을 아주 연하게: 카테고리 동그라미(문구) */
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 20%, white);
+
+  /* ---------- 시안에 없는 색 (기존 값 그대로) ---------- */
+  --color-surface: #fff; /* 상품 card처럼 배경 위에 올라가는 면 */
+  --color-on-primary: #fff; /* 주 색 위의 글자 */
+  --color-text: #222;
+  --color-text-sub: #444;
+  --color-text-muted: #888;
+  --color-border: #e5e5e5;
+  --color-border-light: #eee;
+  --color-shadow: rgba(0, 0, 0, 0.06);
+
+  /* ---------- 글꼴 (index.html 에서 Google Fonts로 불러온다) ---------- */
+  --font-title: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+  --font-body: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+
+  /* ---------- 글자 크기 ---------- */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+
+  /* ---------- 간격 ---------- */
+  --space-xs: 4px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="접이식 정리함 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 사용 -->
+  <rect width="400" height="400" fill="#fbe9c6"/>
+  <ellipse cx="200" cy="292" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <path d="M105 150 h190 l-14 125 h-162 Z" fill="#f4c96b"/>
+  <rect x="95" y="130" width="210" height="32" rx="12" fill="#dba63f"/>
+  <rect x="170" y="195" width="60" height="18" rx="9" fill="#fff" opacity="0.8"/>
+  <text x="200" y="348" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#333" text-anchor="middle">접이식 정리함</text>
+</svg>

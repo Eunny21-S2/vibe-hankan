@@ -1,8 +1,8 @@
 /* 한칸살림 헤더: 위 작은 줄(유틸) + 메인 줄(로고 / 카테고리 / 아이콘)
-   분위기: 동네 생활잡화점처럼 깔끔하고 가볍게. 흰 배경 + 아래쪽 얇은 선 */
+   분위기: 동네 생활잡화점처럼 깔끔하고 가볍게. 밝은 배경 + 아래쪽 얇은 선 */
 .header {
-  background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header button {
@@ -33,11 +33,11 @@
   gap: 14px;
   padding: 8px 0 2px;
   font-size: 12px;
-  color: #888;
+  color: var(--color-text-muted);
 }
 
 .header-util button:hover {
-  color: #222;
+  color: var(--color-text);
 }
 
 /* ---------- 메인 줄 ---------- */
@@ -48,7 +48,9 @@
   min-height: 60px;
 }
 
-.header-logo {
+/* .header button 규칙보다 우선하도록 .header 를 함께 쓴다 */
+.header .header-logo {
+  font-family: var(--font-title);
   flex-shrink: 0;
   font-size: 22px;
   font-weight: 800;
@@ -56,7 +58,7 @@
 }
 
 .header-logo span {
-  color: #2f8f6b;
+  color: var(--color-primary);
 }
 
 /* 가운데: 카테고리 */
@@ -85,8 +87,8 @@
 }
 
 .header-category button:hover {
-  color: #2f8f6b;
-  border-bottom-color: #2f8f6b;
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 /* 오른쪽: 아이콘 */
@@ -107,7 +109,7 @@
 }
 
 .header .header-icon:hover {
-  background: #f3f3f3;
+  background: var(--color-secondary);
 }
 
 .header-icon svg {
@@ -129,8 +131,8 @@
   height: 16px;
   padding: 0 4px;
   border-radius: 8px;
-  background: #2f8f6b;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
   font-size: 10px;
   font-weight: 700;
   line-height: 16px;

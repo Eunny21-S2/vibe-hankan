@@ -1,0 +1,86 @@
+/* 이용 안내 3단계: 휴대폰은 위에서 아래로 → 넓은 화면은 가로 3칸 */
+.guide {
+  background: var(--color-secondary);
+}
+
+.guide-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.guide-title {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.guide-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.guide-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-title);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.guide-step-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.guide-step-desc {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  word-break: keep-all; /* 단어 중간에서 줄이 바뀌지 않게 */
+}
+
+/* 넓은 화면: 가로 3칸 */
+@media (min-width: 768px) {
+  .guide-inner {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .guide-title {
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-xl);
+  }
+
+  .guide-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .guide-step {
+    padding: var(--space-lg) var(--space-lg);
+  }
+}

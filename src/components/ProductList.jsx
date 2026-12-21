@@ -1,15 +1,15 @@
 import ProductCard from './ProductCard.jsx'
-import { products } from '../data/products.js'
-import { PRODUCT_LIST_ID } from '../data/sections.js'
 import '../styles/ProductList.css'
 
-// 상품 card grid. hero 의 '상품 보러 가기' 버튼이 이 섹션(id=product-list)으로 이동한다.
-function ProductList() {
+// 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품에 함께 쓴다.
+function ProductList({ id, title, products }) {
+  const titleId = `${id}-title`
+
   return (
-    <section id={PRODUCT_LIST_ID} className="product-list" aria-labelledby="product-list-title">
+    <section id={id} className="product-list" aria-labelledby={titleId}>
       <div className="product-list-inner">
-        <h2 id="product-list-title" className="product-list-title">
-          베스트
+        <h2 id={titleId} className="product-list-title">
+          {title}
         </h2>
 
         <ul className="product-grid">
