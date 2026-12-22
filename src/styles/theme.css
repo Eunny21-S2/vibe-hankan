@@ -23,6 +23,9 @@
   --color-border: #e5e5e5;
   --color-border-light: #eee;
   --color-shadow: rgba(0, 0, 0, 0.06);
+  --color-overlay: rgba(0, 0, 0, 0.55); /* hero 사진 위에 덮는 어두운 막 */
+  --color-on-overlay: #fff; /* 어두운 막 위의 글자, 화살표, 점 */
+  --color-on-overlay-muted: rgba(255, 255, 255, 0.6); /* 지금 장이 아닌 점 */
 
   /* ---------- 글꼴 (index.html 에서 Google Fonts로 불러온다) ---------- */
   --font-title: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;

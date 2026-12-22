@@ -2,6 +2,7 @@
 .hero {
   position: relative;
   overflow: hidden;
+  touch-action: pan-y; /* 위아래 스크롤은 그대로, 옆으로 밀기는 슬라이드 넘기기 */
   background-color: var(--color-secondary);
 }
 
@@ -11,6 +12,14 @@
   inset: 0;
 }
 
+/* 글자가 잘 읽히게 사진 위에 덮는 어두운 막 */
+.hero-slides::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -18,11 +27,50 @@
   background-position: 75% center; /* 좁은 화면에서는 사진의 가구 쪽이 오른쪽에 걸리게 */
   background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.6s ease;
 }
 
 .hero-slide.is-active {
   opacity: 1;
+}
+
+/* 양쪽 이전 / 다음 버튼: 휴대폰(767px 이하)에서는 숨긴다 */
+.hero-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-overlay);
+  color: var(--color-on-overlay);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.hero-arrow:hover {
+  background: var(--color-primary);
+}
+
+.hero-arrow-prev {
+  left: var(--space-md);
+}
+
+.hero-arrow-next {
+  right: var(--space-md);
+}
+
+.hero-arrow svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* 아래 점 */
@@ -51,28 +99,47 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--color-text-muted);
+  background: var(--color-on-overlay-muted);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .hero-dot.is-active::before {
   width: 20px;
-  background: var(--color-primary);
+  background: var(--color-on-overlay);
 }
 
 /* 움직임 줄이기를 켠 사용자에게는 서서히 바뀌는 효과를 끈다 */
 @media (prefers-reduced-motion: reduce) {
   .hero-slide,
+  .hero-inner,
   .hero-dot::before {
     transition: none;
   }
 }
 
-.hero-inner {
+/* 문구 3장을 같은 칸에 겹쳐서, 장이 바뀌어도 배너 높이가 그대로이게 한다 */
+.hero-contents {
   position: relative; /* 배경 사진 위에 글씨가 오게 */
+  display: grid;
+}
+
+.hero-inner {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--space-2xl) var(--space-md);
+  opacity: 0;
+  visibility: hidden; /* 안 보이는 장의 버튼은 눌리지 않게 */
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.hero-inner.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .hero-title {
@@ -82,17 +149,17 @@
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.5px;
-  color: var(--color-text);
+  color: var(--color-on-overlay);
 }
 
 .hero-title strong {
-  color: var(--color-primary);
+  color: var(--color-sub-1); /* 어두운 막 위에서는 파랑이 잘 안 보여서 연노랑으로 강조 */
 }
 
 .hero-desc {
   max-width: 22em;
   margin: 0 0 24px;
-  color: var(--color-text-sub);
+  color: var(--color-on-overlay);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -120,8 +187,13 @@
     background-position: center;
   }
 
+  .hero-arrow {
+    display: grid;
+  }
+
   .hero-inner {
-    padding: 96px 16px;
+    /* 화살표와 글자가 겹치지 않게 양옆을 띄우고, 아주 넓은 화면에서는 원래 16px 로 돌아간다 */
+    padding: 96px clamp(16px, calc(672px - 50vw), 72px);
   }
 
   .hero-title {
