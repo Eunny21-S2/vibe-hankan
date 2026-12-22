@@ -6,7 +6,7 @@ import Guide from '../components/Guide.jsx'
 import { products } from '../data/products.js'
 import { NEW_PRODUCT_ID, PRODUCT_LIST_ID } from '../data/sections.js'
 
-const bestProducts = products.filter((item) => !item.isNew)
+const bestProducts = products.filter((item) => item.isBest)
 const newProducts = products.filter((item) => item.isNew)
 
 function Home() {
