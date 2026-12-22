@@ -1,12 +1,75 @@
-/* hero 배너: 가로로 긴 배경 그림 위에 제목 / 설명 한 줄 / 버튼 */
+/* hero 배너: 넘어가는 배경 사진 3장 위에 제목 / 설명 한 줄 / 버튼 */
 .hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-secondary);
+}
+
+/* 배경 사진 3장을 같은 자리에 겹쳐 두고, 지금 장만 보이게 한다 */
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
   background-size: cover;
-  background-position: 75% center; /* 좁은 화면에서는 도형 쪽이 오른쪽에 걸리게 */
+  background-position: 75% center; /* 좁은 화면에서는 사진의 가구 쪽이 오른쪽에 걸리게 */
   background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+/* 아래 점 */
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-md);
+  display: flex;
+  transform: translateX(-50%);
+}
+
+/* 누르기 쉽게 버튼은 크게, 보이는 점은 작게 */
+.hero-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-text-muted);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-dot.is-active::before {
+  width: 20px;
+  background: var(--color-primary);
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 서서히 바뀌는 효과를 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-dot::before {
+    transition: none;
+  }
 }
 
 .hero-inner {
+  position: relative; /* 배경 사진 위에 글씨가 오게 */
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--space-2xl) var(--space-md);
@@ -53,7 +116,7 @@
 
 /* 넓은 화면 */
 @media (min-width: 768px) {
-  .hero {
+  .hero-slide {
     background-position: center;
   }
 

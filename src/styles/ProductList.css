@@ -51,6 +51,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
+  object-fit: cover; /* 사진 비율이 달라도 찌그러지지 않고 정사각형에 맞춰 잘린다 */
 }
 
 .product-card-body {
