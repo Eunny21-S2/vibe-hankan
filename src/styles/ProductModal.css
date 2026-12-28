@@ -140,7 +140,7 @@ html:has(.product-modal[open]) {
   font-size: var(--text-sm);
 }
 
-.product-modal-stock.is-sold-out {
+.product-modal-sold-out {
   color: var(--color-accent);
   font-size: var(--text-md);
   font-weight: 700;

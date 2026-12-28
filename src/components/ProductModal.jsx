@@ -63,13 +63,11 @@ function ProductModal({ product, onClose }) {
           <p className="product-modal-price">
             {salePrice && <del>{formatPrice(price)}원</del>}
             <strong>{formatPrice(salePrice ?? price)}원</strong>
+            {/* 품절은 휴대폰에서도 바로 보이게 가격 옆에 */}
+            {stock === 0 && <span className="product-modal-sold-out">품절</span>}
           </p>
           <p className="product-modal-desc">{desc}</p>
-          {stock > 0 ? (
-            <p className="product-modal-stock">재고 {stock}개</p>
-          ) : (
-            <p className="product-modal-stock is-sold-out">품절</p>
-          )}
+          {stock > 0 && <p className="product-modal-stock">재고 {stock}개</p>}
         </div>
       </div>
     </dialog>
