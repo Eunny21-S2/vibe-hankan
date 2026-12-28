@@ -9,15 +9,15 @@ import { NEW_PRODUCT_ID, PRODUCT_LIST_ID } from '../data/sections.js'
 const bestProducts = products.filter((item) => item.isBest)
 const newProducts = products.filter((item) => item.isNew)
 
-function Home() {
+function Home({ likedIds, onToggleLike }) {
   return (
     <>
-      <Header />
+      <Header likeCount={likedIds.length} />
       <Hero />
       <CategoryShortcut />
       {/* hero 의 '상품 보러 가기' 버튼이 베스트 섹션으로 이동한다 */}
-      <ProductList id={PRODUCT_LIST_ID} title="베스트" products={bestProducts} />
-      <ProductList id={NEW_PRODUCT_ID} title="신상품" products={newProducts} />
+      <ProductList id={PRODUCT_LIST_ID} title="베스트" products={bestProducts} likedIds={likedIds} onToggleLike={onToggleLike} />
+      <ProductList id={NEW_PRODUCT_ID} title="신상품" products={newProducts} likedIds={likedIds} onToggleLike={onToggleLike} />
       <Guide />
     </>
   )

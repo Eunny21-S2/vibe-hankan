@@ -55,6 +55,53 @@
   object-fit: cover; /* 사진 비율이 달라도 찌그러지지 않고 정사각형에 맞춰 잘린다 */
 }
 
+/* 찜 버튼을 이미지 오른쪽 아래에 놓는 기준 */
+.product-card-media {
+  position: relative;
+}
+
+.product-card-like {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1; /* card 전체를 덮는 누르는 영역보다 위에 */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.product-card-like:hover,
+.product-card-like[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.product-card-like:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.product-card-like svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* 찜한 상품: 하트를 채운다 */
+.product-card-like[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
 .product-card-body {
   display: flex;
   flex: 1;

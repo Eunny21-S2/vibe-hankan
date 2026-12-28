@@ -1,18 +1,32 @@
 // 상품 카드 하나: src/data/products.js 의 상품 하나(product)를 받아 보여 준다.
 // card 어디를 눌러도 onSelect 가 실행된다. 누른 버튼을 함께 넘겨서, 창이 닫힐 때 초점을 되돌린다. (이름 버튼의 누르는 영역을 card 전체로 넓혔다)
-function ProductCard({ product, onSelect }) {
+// 이미지 오른쪽 아래 하트는 찜 버튼: 누를 때마다 찜하기 / 찜 취소가 바뀌고, 상세 창은 열리지 않는다.
+function ProductCard({ product, liked, onToggleLike, onSelect }) {
   const { name, category, price, salePrice, image } = product
 
   return (
     <article className="product-card">
-      <img
-        className="product-card-image"
-        src={`${import.meta.env.BASE_URL}${image}`}
-        alt={name}
-        width="400"
-        height="400"
-        loading="lazy"
-      />
+      <div className="product-card-media">
+        <img
+          className="product-card-image"
+          src={`${import.meta.env.BASE_URL}${image}`}
+          alt={name}
+          width="400"
+          height="400"
+          loading="lazy"
+        />
+        <button
+          type="button"
+          className="product-card-like"
+          aria-label={`${name} 찜하기`}
+          aria-pressed={liked}
+          onClick={onToggleLike}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </button>
+      </div>
       <div className="product-card-body">
         <span className="product-card-category">{category}</span>
         <h3 className="product-card-name">

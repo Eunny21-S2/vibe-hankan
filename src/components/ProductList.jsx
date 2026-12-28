@@ -4,7 +4,8 @@ import ProductModal from './ProductModal.jsx'
 import '../styles/ProductList.css'
 
 // 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품에 함께 쓴다.
-function ProductList({ id, title, products }) {
+// likedIds 는 찜한 상품 id 목록, onToggleLike 는 하트를 눌렀을 때 실행된다.
+function ProductList({ id, title, products, likedIds, onToggleLike }) {
   const titleId = `${id}-title`
   // 상세 창에 보여 줄 상품 (null 이면 창이 닫힌 상태)
   const [selected, setSelected] = useState(null)
@@ -31,7 +32,12 @@ function ProductList({ id, title, products }) {
         <ul className="product-grid">
           {products.map((item) => (
             <li key={item.id}>
-              <ProductCard product={item} onSelect={(trigger) => openModal(item, trigger)} />
+              <ProductCard
+                product={item}
+                liked={likedIds.includes(item.id)}
+                onToggleLike={() => onToggleLike(item.id)}
+                onSelect={(trigger) => openModal(item, trigger)}
+              />
             </li>
           ))}
         </ul>

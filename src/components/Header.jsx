@@ -17,7 +17,8 @@ const goToSection = (label) => {
 }
 
 // 나머지 메뉴와 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
-function Header() {
+// likeCount 는 찜한 상품 개수
+function Header({ likeCount }) {
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(null)
   const menuRef = useRef(null)
@@ -84,11 +85,11 @@ function Header() {
               </svg>
             </button>
 
-            <button type="button" className="header-icon" aria-label="찜 0개">
+            <button type="button" className="header-icon" aria-label={`찜 ${likeCount}개`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
               </svg>
-              <span className="header-count" aria-hidden="true">0</span>
+              <span className="header-count" aria-hidden="true">{likeCount}</span>
             </button>
 
             <button type="button" className="header-icon" aria-label="장바구니 0개">
