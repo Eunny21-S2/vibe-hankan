@@ -1,0 +1,52 @@
+/* GNB 위 띠배너: 스크롤하면 위로 사라지고 GNB 만 남는다 */
+.top-banner {
+  position: relative; /* X 버튼을 오른쪽 끝에 놓는 기준 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 긴 글자가 화면 밖으로 밀려나지 않게 */
+  place-items: center;
+  min-height: 36px;
+  padding: var(--space-xs) 52px; /* 글자가 X 버튼과 겹치지 않게 양옆을 비운다 */
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.top-banner p {
+  max-width: 100%;
+  margin: 0;
+  /* 항상 한 줄. 넘치면 말줄임표(…) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-banner-close {
+  position: absolute;
+  top: 0;
+  right: var(--space-xs);
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.top-banner-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.top-banner-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

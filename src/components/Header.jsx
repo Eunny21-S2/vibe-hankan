@@ -16,17 +16,19 @@ const goToSection = (label) => {
     ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-// 위 작은 줄(유틸 메뉴)의 높이. Header.css 의 --header-util-height 와 같게 둔다.
-const UTIL_HEIGHT = 28
-
 // 나머지 메뉴와 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
 function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const headerRef = useRef(null)
   const menuRef = useRef(null)
 
-  // 유틸 줄 높이보다 많이 내리면 그림자를 보여 준다.
+  // 띠배너가 지나가고 헤더가 화면 위에 붙으면(Header.css 의 top 위치) 그림자를 보여 준다.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY >= UTIL_HEIGHT)
+    const onScroll = () => {
+      const header = headerRef.current
+      const stickyTop = parseFloat(getComputedStyle(header).top)
+      setScrolled(window.scrollY > 0 && header.getBoundingClientRect().top <= stickyTop + 0.5)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -42,7 +44,7 @@ function Header() {
 
   return (
     <>
-      <header className={scrolled ? 'header is-scrolled' : 'header'}>
+      <header ref={headerRef} className={scrolled ? 'header is-scrolled' : 'header'}>
         {/* 위 작은 줄: 유틸 메뉴 (오른쪽 끝) */}
         <div className="header-util">
           <nav className="header-inner" aria-label="유틸 메뉴">
