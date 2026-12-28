@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="문구 상품 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 문구 상품이 같이 사용 -->
+  <rect width="400" height="400" fill="#f8e1d8"/>
+  <ellipse cx="200" cy="302" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <rect x="110" y="95" width="140" height="200" rx="12" fill="#e9a58c"/>
+  <rect x="132" y="120" width="98" height="150" rx="6" fill="#fff"/>
+  <path d="M148 150 h66 M148 178 h66 M148 206 h42" stroke="#ead2c7" stroke-width="6" stroke-linecap="round"/>
+  <g transform="rotate(12 275 200)">
+    <path d="M261 255 h28 l-14 38 Z" fill="#444"/>
+    <rect x="261" y="105" width="28" height="152" rx="8" fill="#7fb0e0"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="수납 상품 (임시 그림)">
+  <!-- 임시 그림: 진짜 사진으로 바꾸기 전까지 수납 상품이 같이 사용 -->
+  <rect width="400" height="400" fill="#fbe9c6"/>
+  <ellipse cx="200" cy="302" rx="120" ry="12" fill="#2f6f57" opacity="0.08"/>
+  <rect x="105" y="105" width="190" height="190" rx="18" fill="#e2a95a"/>
+  <rect x="121" y="121" width="158" height="72" rx="10" fill="#f4c96b"/>
+  <rect x="121" y="207" width="158" height="72" rx="10" fill="#f4c96b"/>
+  <rect x="175" y="149" width="50" height="14" rx="7" fill="#c98d3d"/>
+  <rect x="175" y="235" width="50" height="14" rx="7" fill="#c98d3d"/>
+</svg>
