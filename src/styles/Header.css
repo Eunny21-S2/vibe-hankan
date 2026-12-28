@@ -42,9 +42,9 @@
 }
 
 .header-inner {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--content-side);
 }
 
 /* ---------- 위 작은 줄: 유틸 메뉴 ---------- */
@@ -169,9 +169,9 @@
   display: none;
 }
 
-/* ---------- 태블릿(768~839px) ----------
+/* ---------- 태블릿(768~859px) ----------
    간격 32px로는 한 줄에 다 들어가지 않아서 카테고리를 메인 줄 아래로 내린다 */
-@media (min-width: 768px) and (max-width: 839px) {
+@media (min-width: 768px) and (max-width: 859px) {
   :root {
     --header-main-height: 104px;
   }

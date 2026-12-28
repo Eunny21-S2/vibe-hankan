@@ -1,6 +1,6 @@
 /* 상품 목록 화면의 카테고리 tab: 화면보다 길면 옆으로 밀어서 본다 */
 .category-tabs {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding-bottom: var(--space-sm); /* 휴대폰: 첫 상품이 빨리 보이게 좁게 */
 }
@@ -10,7 +10,7 @@
   display: flex;
   gap: 8px;
   margin: 0;
-  padding: 4px var(--space-md); /* 위아래 4px: 키보드로 골랐을 때 테두리가 잘리지 않게 */
+  padding: 4px var(--content-side); /* 위아래 4px: 키보드로 골랐을 때 테두리가 잘리지 않게 */
   overflow-x: auto;
   scrollbar-width: none;
   list-style: none;

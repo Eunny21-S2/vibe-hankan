@@ -6,15 +6,30 @@
 }
 
 .product-list-inner {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  /* 바로 위 영역과 배경색이 같아서 위 여백은 0. 여백이 두 번 겹치지 않게 한다 */
-  padding: 0 var(--space-md) var(--space-section);
+  /* 상품 목록 화면: 바로 위가 검색창이라 위 여백은 0 */
+  padding: 0 var(--content-side) 40px;
+}
+
+/* 메인 화면의 섹션(베스트, 신상품): 위아래 여백을 같게 */
+.product-list.is-section {
+  scroll-margin-top: var(--header-main-height);
+}
+
+.product-list.is-section .product-list-inner {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+/* 앞뒤 섹션과 구분되게 연한 배경 */
+.product-list.is-tinted {
+  background: var(--color-secondary);
 }
 
 .product-list-title {
   font-family: var(--font-title);
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-lg);
   font-size: var(--text-lg);
   font-weight: 800;
   letter-spacing: -0.3px;
@@ -174,7 +189,7 @@
   flex: 1;
   flex-direction: column;
   gap: 6px;
-  padding: 14px;
+  padding: 14px 12px; /* 좌우 12px: 폭 360px 휴대폰에서도 할인 가격이 한 줄에 들어가게 */
 }
 
 .product-card-category {
@@ -290,7 +305,10 @@
 @media (min-width: 768px) {
   .product-list-title {
     font-size: var(--text-xl);
-    margin-bottom: 24px;
+  }
+
+  .product-list-inner {
+    padding-bottom: 64px;
   }
 
   .product-grid {

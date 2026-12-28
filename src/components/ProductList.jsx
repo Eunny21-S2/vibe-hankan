@@ -7,6 +7,7 @@ import '../styles/ProductList.css'
 // countLabel 을 넣으면(상품 목록 화면) 제목 대신 '수납 6개'처럼 결과 개수를 보여 준다.
 // sortSelect 를 넣으면 개수와 같은 줄 오른쪽(card grid 오른쪽 위)에 보여 준다.
 // emptyText 는 보여 줄 상품이 없을 때의 문구, onReset 을 넣으면 그 아래에 '조건 지우기' 버튼을 보여 준다.
+// tinted 를 넣으면 섹션 배경을 연한 보조 색으로 칠한다. (메인 화면에서 앞뒤 섹션과 구분)
 // likedIds 는 찜한 상품 id 목록, onToggleLike 는 하트를 눌렀을 때 실행된다.
 function ProductList({
   id,
@@ -16,10 +17,13 @@ function ProductList({
   products,
   emptyText = '준비 중인 상품입니다',
   onReset,
+  tinted = false,
   likedIds,
   onToggleLike,
 }) {
   const titleId = `${id}-title`
+  // 제목이 있으면 메인 화면의 섹션, 개수가 있으면 상품 목록 화면
+  const className = `product-list${countLabel ? '' : ' is-section'}${tinted ? ' is-tinted' : ''}`
   // 상세 창에 보여 줄 상품 (null 이면 창이 닫힌 상태)
   const [selected, setSelected] = useState(null)
   // 눌렀던 card 의 버튼 (창이 닫히면 여기로 초점을 되돌린다)
@@ -36,7 +40,7 @@ function ProductList({
   }
 
   return (
-    <section id={id} className="product-list" aria-labelledby={titleId}>
+    <section id={id} className={className} aria-labelledby={titleId}>
       <div className="product-list-inner">
         {countLabel ? (
           <div className="product-list-bar">

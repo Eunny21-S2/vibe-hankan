@@ -1,4 +1,4 @@
-/* 상품 목록 화면의 검색창: 휴대폰은 화면 폭에 맞게, 넓은 화면은 400px */
+/* 상품 목록 화면의 검색창: 휴대폰(767px 이하)은 100%, 넓은 화면은 320px */
 .product-search-box {
   position: relative;
 }
@@ -86,6 +86,6 @@
 /* 넓은 화면 */
 @media (min-width: 768px) {
   .product-search {
-    width: 400px;
+    width: 320px;
   }
 }

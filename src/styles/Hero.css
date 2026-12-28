@@ -129,9 +129,9 @@
   grid-area: 1 / 1;
   box-sizing: border-box;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-2xl) var(--space-md);
+  padding: var(--space-2xl) var(--content-side);
   opacity: 0;
   visibility: hidden; /* 안 보이는 장의 버튼은 눌리지 않게 */
   pointer-events: none;
@@ -201,8 +201,8 @@
   }
 
   .hero-inner {
-    /* 화살표와 글자가 붙지 않게 양옆을 띄우고, 아주 넓은 화면에서는 원래 16px 로 돌아간다 */
-    padding: var(--space-2xl) clamp(16px, calc(684px - 50vw), 84px);
+    /* 화살표와 글자가 붙지 않게 양옆을 띄우고, 아주 넓은 화면에서는 원래 여백으로 돌아간다 */
+    padding: var(--space-2xl) clamp(var(--content-side), calc(684px - 50vw), 84px);
   }
 
   .hero-title {

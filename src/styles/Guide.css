@@ -1,16 +1,16 @@
 /* 이용 안내 3단계: 휴대폰은 위에서 아래로 → 넓은 화면은 가로 3칸 */
 .guide {
-  background: var(--color-secondary);
+  background: var(--color-secondary-light);
 }
 
 .guide-inner {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-section) var(--content-side);
 }
 
 .guide-title {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--space-lg);
   font-family: var(--font-title);
   font-size: var(--text-lg);
   font-weight: 800;
@@ -66,12 +66,7 @@
 
 /* 넓은 화면: 가로 3칸 */
 @media (min-width: 768px) {
-  .guide-inner {
-    padding: var(--space-2xl) var(--space-md);
-  }
-
   .guide-title {
-    margin-bottom: var(--space-lg);
     font-size: var(--text-xl);
   }
 

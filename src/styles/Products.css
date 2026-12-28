@@ -1,8 +1,8 @@
 /* 상품 목록 화면의 제목 (tab 은 CategoryTabs.css, 개수와 card grid 는 ProductList.css) */
 .products-title {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-md) var(--space-md) var(--space-sm); /* 휴대폰: 첫 상품이 빨리 보이게 좁게 */
+  padding: var(--space-md) var(--content-side) var(--space-sm); /* 휴대폰: 첫 상품이 빨리 보이게 좁게 */
   font-family: var(--font-title);
   font-size: var(--text-xl);
   font-weight: 800;
@@ -13,9 +13,9 @@
 .products-filter {
   display: grid;
   gap: var(--space-sm);
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 var(--space-md) var(--space-md);
+  padding: 0 var(--content-side) var(--space-md);
 }
 
 /* 넓은 화면 */

@@ -4,8 +4,8 @@
   gap: 8px;
   min-width: 0;
   /* 휴대폰: 화면 양 끝까지 밀리게 한다. 위아래 4px 은 키보드로 골랐을 때 테두리가 잘리지 않게 */
-  margin: -4px calc(-1 * var(--space-md));
-  padding: 4px var(--space-md);
+  margin: -4px calc(-1 * var(--content-side));
+  padding: 4px var(--content-side);
   overflow-x: auto;
   scrollbar-width: none;
 }
