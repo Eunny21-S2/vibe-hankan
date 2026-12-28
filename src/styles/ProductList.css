@@ -1,4 +1,4 @@
-/* 상품 card grid: 휴대폰 2열 → 넓은 화면 3열 */
+/* 상품 card grid: 휴대폰 2열 → 태블릿 3열 → PC 4열 */
 .product-list {
   /* 버튼으로 이동했을 때 위에 고정된 헤더에 제목이 가리지 않게 */
   scroll-margin-top: calc(var(--header-main-height) + var(--space-xl));
@@ -9,7 +9,7 @@
   max-width: 1200px;
   margin: 0 auto;
   /* 바로 위 영역과 배경색이 같아서 위 여백은 0. 여백이 두 번 겹치지 않게 한다 */
-  padding: 0 var(--space-md) var(--space-xl);
+  padding: 0 var(--space-md) var(--space-section);
 }
 
 .product-list-title {
@@ -245,6 +245,20 @@
   font-weight: 600;
 }
 
+/* 휴대폰: 하트가 사진을 덜 가리게 원은 36px 로, 누르는 영역은 44px 그대로 */
+@media (max-width: 767px) {
+  .product-card-like {
+    width: 36px;
+    height: 36px;
+  }
+
+  .product-card-like::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+}
+
 /* 휴대폰: 할인 상품의 가격 줄이 한 줄에 들어가서 card 높이가 그대로이게 조금 줄인다 */
 @media (max-width: 767px) {
   .product-card-price:has(del) {
@@ -259,12 +273,8 @@
   }
 }
 
-/* 넓은 화면: 3열 */
+/* 태블릿(768px 이상): 3열 */
 @media (min-width: 768px) {
-  .product-list-inner {
-    padding: 0 var(--space-md) var(--space-2xl);
-  }
-
   .product-list-title {
     font-size: var(--text-xl);
     margin-bottom: 24px;
@@ -277,5 +287,12 @@
 
   .product-card-body {
     padding: 20px;
+  }
+}
+
+/* PC(1024px 이상): 4열 */
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

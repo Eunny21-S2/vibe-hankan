@@ -121,6 +121,8 @@
 .hero-contents {
   position: relative; /* 배경 사진 위에 글씨가 오게 */
   display: grid;
+  align-items: center; /* 글씨를 배너 세로 가운데로 */
+  min-height: 390px; /* 배너 높이 (휴대폰). 글씨가 길어지면 더 늘어난다 */
 }
 
 .hero-inner {
@@ -194,9 +196,13 @@
     display: grid;
   }
 
+  .hero-contents {
+    min-height: 480px; /* 배너 높이 (넓은 화면) */
+  }
+
   .hero-inner {
-    /* 화살표와 글자가 겹치지 않게 양옆을 띄우고, 아주 넓은 화면에서는 원래 16px 로 돌아간다 */
-    padding: 96px clamp(16px, calc(672px - 50vw), 72px);
+    /* 화살표와 글자가 붙지 않게 양옆을 띄우고, 아주 넓은 화면에서는 원래 16px 로 돌아간다 */
+    padding: var(--space-2xl) clamp(16px, calc(684px - 50vw), 84px);
   }
 
   .hero-title {

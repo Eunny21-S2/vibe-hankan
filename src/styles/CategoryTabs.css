@@ -2,7 +2,7 @@
 .category-tabs {
   max-width: 1200px;
   margin: 0 auto;
-  padding-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm); /* 휴대폰: 첫 상품이 빨리 보이게 좁게 */
 }
 
 .category-tabs ul {
@@ -48,4 +48,11 @@
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* 넓은 화면 */
+@media (min-width: 768px) {
+  .category-tabs {
+    padding-bottom: var(--space-lg);
+  }
 }

@@ -2,7 +2,7 @@
 .products-title {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-md) var(--space-md);
+  padding: var(--space-md) var(--space-md) var(--space-sm); /* 휴대폰: 첫 상품이 빨리 보이게 좁게 */
   font-family: var(--font-title);
   font-size: var(--text-xl);
   font-weight: 800;
@@ -22,6 +22,7 @@
 @media (min-width: 768px) {
   .products-title {
     padding-top: var(--space-2xl);
+    padding-bottom: var(--space-md);
   }
 
   .products-filter {

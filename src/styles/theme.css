@@ -46,7 +46,15 @@
   --space-lg: 24px;
   --space-xl: 32px;
   --space-2xl: 48px;
+  --space-section: 40px; /* 메인 화면 섹션과 섹션 사이 (휴대폰) */
 
   /* ---------- 크기 ---------- */
   --header-main-height: 60px; /* 스크롤해도 위에 남는 헤더 메인 줄 높이 */
+}
+
+/* 넓은 화면 */
+@media (min-width: 768px) {
+  :root {
+    --space-section: 64px;
+  }
 }

@@ -15,7 +15,7 @@ const productList = [
   { id: 'cable-clip', name: '케이블 클립', category: '수납', price: 1000, salePrice: null, stock: 27, isNew: true, isBest: false, desc: '책상 위 충전 케이블이 엉키지 않게 잡아 줘요' },
 
   // 주방
-  { id: 'mug', name: '머그컵', category: '주방', price: 3000, salePrice: null, stock: 20, isNew: false, isBest: false, desc: '아침 커피부터 밤에 마시는 차까지 매일 쓰기 좋아요' },
+  { id: 'mug', name: '머그컵', category: '주방', price: 3000, salePrice: null, stock: 20, isNew: false, isBest: true, desc: '아침 커피부터 밤에 마시는 차까지 매일 쓰기 좋아요' },
   { id: 'spatula', name: '실리콘 주걱', category: '주방', price: 2000, salePrice: null, stock: 7, isNew: false, isBest: false, desc: '볶고 덜어 낼 때 두루 쓰는 주걱이에요' },
   { id: 'food-container', name: '밀폐용기 3종', category: '주방', price: 6000, salePrice: 5000, stock: 8, isNew: false, isBest: true, desc: '남은 반찬과 식재료를 나눠 담기 좋아요' },
   { id: 'scrubber', name: '수세미 3개', category: '주방', price: 1000, salePrice: null, stock: 29, isNew: false, isBest: false, desc: '설거지할 때 하나씩 꺼내 쓰는 수세미예요' },
@@ -27,7 +27,7 @@ const productList = [
   { id: 'shower-ball', name: '샤워볼', category: '욕실', price: 1000, salePrice: null, stock: 25, isNew: false, isBest: false, desc: '퇴근 후 샤워 시간에 풍성한 거품을 내 줘요' },
   { id: 'towel', name: '극세사 수건', category: '욕실', price: 4000, salePrice: 3000, stock: 26, isNew: false, isBest: true, desc: '세수와 샤워 후에 쓰기 좋은 부드러운 수건이에요' },
   { id: 'bath-mat', name: '규조토 발매트', category: '욕실', price: 5000, salePrice: null, stock: 0, isNew: false, isBest: false, desc: '욕실 앞에 두고 젖은 발을 디디는 매트예요' },
-  { id: 'dispenser', name: '디스펜서 용기', category: '욕실', price: 2000, salePrice: null, stock: 19, isNew: false, isBest: false, desc: '샴푸나 세제를 덜어 욕실을 깔끔하게 맞춰요' },
+  { id: 'dispenser', name: '디스펜서 용기', category: '욕실', price: 2000, salePrice: null, stock: 19, isNew: true, isBest: false, desc: '샴푸나 세제를 덜어 욕실을 깔끔하게 맞춰요' },
   { id: 'non-slip-mat', name: '미끄럼방지 매트', category: '욕실', price: 3000, salePrice: null, stock: 3, isNew: false, isBest: false, desc: '물기 있는 욕실 바닥에 깔아 두는 매트예요' },
 
   // 문구
