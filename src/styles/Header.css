@@ -60,8 +60,15 @@
   color: var(--color-text-muted);
 }
 
-.header-util button:hover {
+.header-util button:hover,
+.header .header-util a:hover {
   color: var(--color-text);
+}
+
+/* 지금 보고 있는 화면의 유틸 메뉴 */
+.header .header-util a[aria-current='page'] {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* ---------- 메인 줄 ---------- */
@@ -111,7 +118,9 @@
   border-bottom: 2px solid transparent;
 }
 
-.header .header-category a:hover {
+/* 마우스를 올린 메뉴와 지금 고른 tab 의 메뉴 */
+.header .header-category a:hover,
+.header .header-category a[aria-current='page'] {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import ProductCard from './ProductCard.jsx'
 import ProductModal from './ProductModal.jsx'
 import '../styles/ProductList.css'
@@ -7,6 +8,7 @@ import '../styles/ProductList.css'
 // countLabel 을 넣으면(상품 목록 화면) 제목 대신 '수납 6개'처럼 결과 개수를 보여 준다.
 // sortSelect 를 넣으면 개수와 같은 줄 오른쪽(card grid 오른쪽 위)에 보여 준다.
 // emptyText 는 보여 줄 상품이 없을 때의 문구, onReset 을 넣으면 그 아래에 '조건 지우기' 버튼을 보여 준다.
+// moreTo 에 주소를 넣으면 제목 오른쪽에 '더 보기 >' 링크를 보여 준다.
 // tinted 를 넣으면 섹션 배경을 연한 보조 색으로 칠한다. (메인 화면에서 앞뒤 섹션과 구분)
 // likedIds 는 찜한 상품 id 목록, onToggleLike 는 하트를 눌렀을 때 실행된다.
 function ProductList({
@@ -17,6 +19,7 @@ function ProductList({
   products,
   emptyText = '준비 중인 상품입니다',
   onReset,
+  moreTo,
   tinted = false,
   likedIds,
   onToggleLike,
@@ -50,9 +53,16 @@ function ProductList({
             {sortSelect}
           </div>
         ) : (
-          <h2 id={titleId} className="product-list-title">
-            {title}
-          </h2>
+          <div className="product-list-heading">
+            <h2 id={titleId} className="product-list-title">
+              {title}
+            </h2>
+            {moreTo && (
+              <Link to={moreTo} className="product-list-more" aria-label={`${title} 더 보기`}>
+                더 보기 &gt;
+              </Link>
+            )}
+          </div>
         )}
 
         {products.length === 0 && (

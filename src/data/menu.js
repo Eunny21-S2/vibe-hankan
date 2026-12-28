@@ -1,8 +1,16 @@
 // GNB 메뉴 목록 (docs/brief.md 7번 GNB 기획 기준)
-// 관리자 메뉴는 나중에 footer 에 넣는다.
+// 관리자 메뉴는 footer 에 있다.
 
-// 위 작은 줄: 유틸 메뉴 (화면이 아직 없어서 이동 주소가 없다. 화면을 만들 때 추가한다)
-export const utilMenu = ['로그인', '회원가입', '마이페이지', '고객센터']
+// footer 고객센터 제목의 id (고객센터 메뉴를 누르면 여기로 내려간다)
+export const CUSTOMER_CENTER_ID = 'customer-center'
+
+// 위 작은 줄: 유틸 메뉴. path 가 없는 고객센터는 지금 화면의 footer 고객센터로 내려간다
+export const utilMenu = [
+  { label: '로그인', path: '/login' },
+  { label: '회원가입', path: '/signup' },
+  { label: '마이페이지', path: '/mypage' },
+  { label: '고객센터' },
+]
 
 // 상품 목록 화면의 카테고리 tab
 // id 는 주소에 들어가는 이름 (예: /products?tab=kitchen)
@@ -28,4 +36,16 @@ export const getProductsPath = (id, { sortId = 'default', priceId = 'all' } = {}
   if (sortId !== 'default') params.set('sort', sortId)
   if (priceId !== 'all') params.set('price', priceId)
   return params.size > 0 ? `/products?${params}` : '/products'
+}
+
+// 지금 주소와 같은 카테고리 메뉴를 찾는다 (GNB 에 주 색으로 표시). 상품 목록 화면이 아니면 없음
+// '전체' tab 에서 가격대 1,000원을 고르면 '전체' 대신 '1,000원 코너'
+export const getCurrentCategoryMenu = ({ pathname, search }) => {
+  if (pathname !== '/products') return undefined
+  const params = new URLSearchParams(search)
+  const tab = productTabs.find((item) => item.id === params.get('tab')) ?? productTabs[0]
+  return (
+    categoryMenu.find((menu) => menu.id === tab.id && menu.priceId && menu.priceId === params.get('price')) ??
+    categoryMenu.find((menu) => menu.id === tab.id)
+  )
 }

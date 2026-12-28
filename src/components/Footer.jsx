@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { CUSTOMER_CENTER_ID } from '../data/menu.js'
 import { shop } from '../data/shop.js'
 import '../styles/Footer.css'
 
@@ -13,7 +15,10 @@ function Footer() {
           </div>
 
           <div>
-            <h2 className="footer-title">고객센터</h2>
+            {/* 유틸 메뉴의 고객센터를 누르면 여기로 온다. tabIndex: 초점을 받을 수 있게 */}
+            <h2 id={CUSTOMER_CENTER_ID} className="footer-title" tabIndex={-1}>
+              고객센터
+            </h2>
             <p>{shop.phone}</p>
             <p>{shop.hours}</p>
             <p>{shop.email}</p>
@@ -27,11 +32,10 @@ function Footer() {
           </div>
         </div>
 
-        {/* 관리자 화면이 아직 없어서 눌러도 이동하지 않는다. 화면을 만들 때 Link 로 바꾼다. */}
         <div className="footer-bottom">
-          <button type="button" className="footer-admin">
+          <Link to="/admin" className="footer-admin">
             관리자
-          </button>
+          </Link>
         </div>
       </div>
     </footer>

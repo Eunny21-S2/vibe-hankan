@@ -25,6 +25,8 @@
   font-family: var(--font-title);
   font-size: var(--text-md);
   font-weight: 700;
+  /* 고객센터로 내려왔을 때 위에 고정된 헤더에 가리지 않게 */
+  scroll-margin-top: calc(var(--header-main-height) + var(--space-md));
 }
 
 .footer p {
@@ -40,12 +42,11 @@
 
 .footer-admin {
   padding: var(--space-sm) 0;
-  border: 0;
-  background: none;
   color: var(--color-text-sub);
   font-family: var(--font-body);
   font-size: var(--text-xs);
-  cursor: pointer;
+  line-height: 16px;
+  text-decoration: none;
 }
 
 .footer-admin:hover {

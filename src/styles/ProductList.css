@@ -27,9 +27,34 @@
   background: var(--color-secondary);
 }
 
+/* 메인 화면: 왼쪽 섹션 제목, 오른쪽 '더 보기' */
+.product-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+/* 누르는 영역은 44px, 위아래를 당겨서 제목 줄의 높이는 그대로 */
+.product-list-more {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.product-list-more:hover {
+  color: var(--color-primary);
+}
+
 .product-list-title {
   font-family: var(--font-title);
-  margin: 0 0 var(--space-lg);
+  margin: 0;
   font-size: var(--text-lg);
   font-weight: 800;
   letter-spacing: -0.3px;
@@ -124,9 +149,34 @@
   object-fit: cover; /* 사진 비율이 달라도 찌그러지지 않고 정사각형에 맞춰 잘린다 */
 }
 
-/* 찜 버튼과 품절 막을 이미지 위에 놓는 기준 */
+/* 찜 버튼, 품절 막, badge 를 이미지 위에 놓는 기준 */
 .product-card-media {
   position: relative;
+}
+
+/* NEW / BEST badge: 사진 왼쪽 위 */
+.product-card-badges {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.product-card-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.product-card-badge.is-new {
+  background: var(--color-sub-2);
+}
+
+.product-card-badge.is-best {
+  background: var(--color-sub-1);
 }
 
 /* 품절: 사진 전체를 덮는 어두운 막과 가운데 글씨 (하트는 막 위에 보인다) */
