@@ -103,8 +103,7 @@
   white-space: nowrap;
 }
 
-.header-category a,
-.header-category button {
+.header-category a {
   display: block;
   padding: 18px 0;
   font-size: 15px;
@@ -112,8 +111,7 @@
   border-bottom: 2px solid transparent;
 }
 
-.header .header-category a:hover,
-.header .header-category button:hover {
+.header .header-category a:hover {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
@@ -192,8 +190,7 @@
     flex-basis: 100%;
   }
 
-  .header-category a,
-  .header-category button {
+  .header-category a {
     padding: 10px 0 12px;
   }
 }

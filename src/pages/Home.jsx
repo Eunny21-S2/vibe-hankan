@@ -13,7 +13,6 @@ function Home({ likedIds, onToggleLike }) {
     <>
       <Hero />
       <CategoryShortcut />
-      {/* hero 3번째 장의 버튼이 베스트 섹션으로 이동한다 */}
       <ProductList id={PRODUCT_LIST_ID} title="베스트" products={bestProducts} likedIds={likedIds} onToggleLike={onToggleLike} />
       <ProductList id={NEW_PRODUCT_ID} title="신상품" products={newProducts} likedIds={likedIds} onToggleLike={onToggleLike} />
       <Guide />

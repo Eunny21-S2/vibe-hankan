@@ -19,11 +19,12 @@ function MobileMenu({ dialogRef }) {
         <ul className="mobile-menu-category">
           {categoryMenu.map((menu) => (
             <li key={menu.label}>
-              {menu.id ? (
-                <Link to={getProductsPath(menu.id)}>{menu.label}</Link>
-              ) : (
-                <button type="button">{menu.label}</button>
-              )}
+              <Link
+                to={getProductsPath(menu.id, { priceId: menu.priceId })}
+                state={{ resetKeyword: true }}
+              >
+                {menu.label}
+              </Link>
             </li>
           ))}
         </ul>

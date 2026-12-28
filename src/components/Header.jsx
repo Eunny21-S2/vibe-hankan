@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import MobileMenu from './MobileMenu.jsx'
 import { utilMenu, categoryMenu, getProductsPath } from '../data/menu.js'
 import '../styles/Header.css'
 
 // 로고는 메인으로, 카테고리 메뉴는 상품 목록 화면의 tab 으로 이동한다.
-// 유틸 메뉴와 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
+// resetKeyword: 상품 목록 화면에 적어 둔 검색어를 지우라는 표시 (Products.jsx 가 읽는다)
+// 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
+// 유틸 메뉴와 나머지 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
 // likeCount 는 찜한 상품 개수
 function Header({ likeCount }) {
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(null)
   const menuRef = useRef(null)
+  const { pathname, search } = useLocation()
+  // 이미 상품 목록 화면이면 고른 tab 과 정렬을 그대로 두고 검색창으로만 간다
+  const searchPath = pathname === '/products' ? pathname + search : '/products'
 
   // 띠배너가 지나가고 헤더가 화면 위에 붙으면(Header.css 의 top 위치) 그림자를 보여 준다.
   useEffect(() => {
@@ -58,23 +63,25 @@ function Header({ likeCount }) {
             <ul>
               {categoryMenu.map((menu) => (
                 <li key={menu.label}>
-                  {menu.id ? (
-                    <Link to={getProductsPath(menu.id)}>{menu.label}</Link>
-                  ) : (
-                    <button type="button">{menu.label}</button>
-                  )}
+                  <Link
+                    to={getProductsPath(menu.id, { priceId: menu.priceId })}
+                    state={{ resetKeyword: true }}
+                  >
+                    {menu.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div className="header-icons">
-            <button type="button" className="header-icon" aria-label="검색">
+            {/* focusSearch: 화면이 열리면 검색창에 바로 입력할 수 있게 하라는 표시 (ProductSearch.jsx 가 읽는다) */}
+            <Link to={searchPath} state={{ focusSearch: true }} className="header-icon" aria-label="검색">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <line x1="16.5" y1="16.5" x2="21" y2="21" />
               </svg>
-            </button>
+            </Link>
 
             <button type="button" className="header-icon" aria-label={`찜 ${likeCount}개`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">

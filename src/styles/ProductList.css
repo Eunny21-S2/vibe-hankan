@@ -20,26 +20,58 @@
   letter-spacing: -0.3px;
 }
 
-/* 결과 개수 (상품 목록 화면) */
+/* card grid 바로 위 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 (상품 목록 화면) */
+.product-list-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
 .product-list-count {
-  margin: 0 0 var(--space-sm);
+  margin: 0;
   color: var(--color-text-sub);
   font-family: var(--font-body);
   font-size: var(--text-md);
   font-weight: 400;
+  overflow-wrap: anywhere; /* 검색어가 길면 다음 줄로 넘겨서 정렬 상자를 밀어내지 않게 */
 }
 
 .product-list-count strong {
+  white-space: nowrap;
   color: var(--color-primary);
 }
 
 /* 보여 줄 상품이 없을 때 */
 .product-list-empty {
-  margin: 0;
   padding: var(--space-2xl) 0;
   color: var(--color-text-sub);
   font-size: var(--text-md);
   text-align: center;
+}
+
+.product-list-empty p {
+  margin: 0;
+}
+
+/* 조건 지우기 */
+.product-list-empty button {
+  min-height: 44px;
+  margin-top: var(--space-md);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-list-empty button:hover {
+  background: var(--color-primary-dark);
 }
 
 .product-grid {

@@ -49,13 +49,6 @@ function Hero() {
     else goPrev()
   }
 
-  // 그 장에 정해 둔 섹션으로 부드럽게 이동 (섹션이 없으면 아무 일도 하지 않음)
-  const goToSection = (sectionId) => {
-    document
-      .getElementById(sectionId)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   return (
     <section
       className="hero"
@@ -96,15 +89,9 @@ function Hero() {
               {slide.titleAfter}
             </h2>
             <p className="hero-desc">{slide.desc}</p>
-            {slide.tab ? (
-              <Link to={getProductsPath(slide.tab)} className="hero-button">
-                {slide.button}
-              </Link>
-            ) : (
-              <button type="button" className="hero-button" onClick={() => goToSection(slide.target)}>
-                {slide.button}
-              </button>
-            )}
+            <Link to={getProductsPath(slide.tab, { priceId: slide.priceId })} className="hero-button">
+              {slide.button}
+            </Link>
           </div>
         ))}
       </div>

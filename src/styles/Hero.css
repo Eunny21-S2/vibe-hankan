@@ -165,7 +165,7 @@
 }
 
 .hero-button {
-  display: inline-grid; /* 링크와 버튼이 같은 모양이 되게 */
+  display: inline-grid; /* 링크에도 높이가 적용되게 */
   place-items: center;
   min-height: 48px;
   padding: 0 28px;

@@ -9,9 +9,23 @@
   letter-spacing: -0.3px;
 }
 
+/* 검색창과 가격대 버튼: 휴대폰은 위아래로, 넓은 화면은 나란히 (자리가 모자라면 가격대가 다음 줄로) */
+.products-filter {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md) var(--space-md);
+}
+
 /* 넓은 화면 */
 @media (min-width: 768px) {
   .products-title {
     padding-top: var(--space-2xl);
+  }
+
+  .products-filter {
+    display: flex;
+    flex-wrap: wrap;
   }
 }

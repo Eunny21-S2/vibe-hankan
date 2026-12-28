@@ -1,11 +1,9 @@
-import { PRODUCT_LIST_ID } from './sections.js'
-
 // hero 슬라이드 3장의 배경 사진과 문구
 // image 는 public 폴더 기준 경로 (화면에서 배포 주소 BASE_URL 을 앞에 붙인다)
 // imageY 는 사진에서 보여 줄 세로 위치 (0% 맨 위, 50% 가운데, 100% 맨 아래 / 없으면 가운데)
 // 제목은 두 줄로 보여 준다: 첫 줄 titleTop / 둘째 줄 titleBefore + titleStrong(강조) + titleAfter
 // tab 은 버튼을 누르면 열 상품 목록 화면의 tab (data/menu.js 의 id)
-// target 은 tab 이 없을 때 버튼을 누르면 이동할 메인 화면의 섹션
+// priceId 는 같이 고를 가격대 (data/priceRanges.js 의 id, 없으면 전체)
 export const heroSlides = [
   {
     id: 1,
@@ -39,7 +37,8 @@ export const heroSlides = [
     titleAfter: '',
     desc: '떨어진 생활용품 채워줄 1,000원짜리만 모아봤어요',
     button: '1,000원 코너 보러가기',
-    target: PRODUCT_LIST_ID, // 이동할 곳은 나중에 정한다. 그때까지 베스트로 이동
+    tab: 'all',
+    priceId: '1000',
   },
 ]
 

@@ -17,8 +17,15 @@ export const productTabs = [
 ]
 
 // 메인 줄 가운데와 휴대폰 서랍 메뉴: 카테고리 메뉴 (누르면 상품 목록 화면의 그 tab 으로 이동)
-// id 가 없는 '1,000원 코너'는 아직 이동하지 않는다. 화면을 정하면 연결한다.
-export const categoryMenu = [...productTabs, { label: '1,000원 코너' }]
+// '1,000원 코너'는 전체 tab 에서 가격대 1,000원을 고른 화면이다. priceId 는 data/priceRanges.js 의 id
+export const categoryMenu = [...productTabs, { id: 'all', label: '1,000원 코너', priceId: '1000' }]
 
-// tab id 로 상품 목록 화면의 주소를 만든다
-export const getProductsPath = (id) => (id === 'all' ? '/products' : `/products?tab=${id}`)
+// tab, 정렬, 가격대의 id 로 상품 목록 화면의 주소를 만든다
+// (처음 상태인 '전체'와 '기본순'은 주소에 쓰지 않는다)
+export const getProductsPath = (id, { sortId = 'default', priceId = 'all' } = {}) => {
+  const params = new URLSearchParams()
+  if (id !== 'all') params.set('tab', id)
+  if (sortId !== 'default') params.set('sort', sortId)
+  if (priceId !== 'all') params.set('price', priceId)
+  return params.size > 0 ? `/products?${params}` : '/products'
+}

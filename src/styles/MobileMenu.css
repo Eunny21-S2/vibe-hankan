@@ -91,8 +91,7 @@ html:has(.mobile-menu[open]) {
   stroke-linecap: round;
 }
 
-.mobile-menu .mobile-menu-category a,
-.mobile-menu .mobile-menu-category button {
+.mobile-menu .mobile-menu-category a {
   font-size: var(--text-md);
   font-weight: 600;
 }

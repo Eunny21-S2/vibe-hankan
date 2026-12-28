@@ -1,0 +1,91 @@
+/* 상품 목록 화면의 검색창: 휴대폰은 화면 폭에 맞게, 넓은 화면은 400px */
+.product-search-box {
+  position: relative;
+}
+
+.product-search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none; /* 아이콘을 눌러도 입력칸이 눌리게 */
+}
+
+.product-search-box input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  /* 검색 아이콘으로 왔을 때 위에 고정된 헤더에 가리지 않게 */
+  scroll-margin-top: calc(var(--header-main-height) + var(--space-xl));
+  padding: 0 44px 0 40px; /* 왼쪽은 돋보기, 오른쪽은 X 버튼 자리 */
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md); /* 16px 보다 작으면 아이폰에서 누를 때 화면이 확대된다 */
+}
+
+.product-search-box input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.product-search-box input:hover {
+  border-color: var(--color-primary);
+}
+
+.product-search-box input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 브라우저가 보여 주는 X 는 숨기고 직접 만든 X 버튼만 쓴다 */
+.product-search-box input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.product-search-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.product-search-clear:hover {
+  color: var(--color-primary);
+}
+
+.product-search-clear:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
+.product-search-clear svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* 넓은 화면 */
+@media (min-width: 768px) {
+  .product-search {
+    width: 400px;
+  }
+}

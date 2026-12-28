@@ -4,7 +4,8 @@ import { getProductsPath, productTabs } from '../data/menu.js'
 import '../styles/CategoryTabs.css'
 
 // 상품 목록 화면의 카테고리 tab. currentId 는 지금 고른 tab 의 id
-function CategoryTabs({ currentId }) {
+// sortId, priceId 는 지금 고른 정렬과 가격대. tab 을 바꿔도 유지되게 주소에 같이 넣는다.
+function CategoryTabs({ currentId, sortId, priceId }) {
   const listRef = useRef(null)
 
   // 휴대폰에서 고른 tab 이 화면 밖에 있으면 가운데로 오게 옆으로 민다
@@ -19,7 +20,7 @@ function CategoryTabs({ currentId }) {
       <ul ref={listRef}>
         {productTabs.map((tab) => (
           <li key={tab.id}>
-            <Link to={getProductsPath(tab.id)} aria-current={tab.id === currentId ? 'page' : undefined}>
+            <Link to={getProductsPath(tab.id, { sortId, priceId })} aria-current={tab.id === currentId ? 'page' : undefined}>
               {tab.label}
             </Link>
           </li>

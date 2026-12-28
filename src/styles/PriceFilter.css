@@ -1,0 +1,53 @@
+/* 상품 목록 화면의 가격대 버튼: 화면보다 길면 옆으로 밀어서 본다 */
+.price-filter {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  /* 휴대폰: 화면 양 끝까지 밀리게 한다. 위아래 4px 은 키보드로 골랐을 때 테두리가 잘리지 않게 */
+  margin: -4px calc(-1 * var(--space-md));
+  padding: 4px var(--space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.price-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.price-filter button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.price-filter button:hover {
+  border-color: var(--color-primary);
+}
+
+.price-filter button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 지금 고른 가격대 */
+.price-filter button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+/* 넓은 화면: 검색창 오른쪽에 나란히 */
+@media (min-width: 768px) {
+  .price-filter {
+    margin: -4px;
+    padding: 4px;
+  }
+}
