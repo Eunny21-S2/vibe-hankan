@@ -1,0 +1,51 @@
+/* 상품 목록 화면의 카테고리 tab: 화면보다 길면 옆으로 밀어서 본다 */
+.category-tabs {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: var(--space-lg);
+}
+
+.category-tabs ul {
+  position: relative; /* 고른 tab 의 위치를 재는 기준 */
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 4px var(--space-md); /* 위아래 4px: 키보드로 골랐을 때 테두리가 잘리지 않게 */
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.category-tabs ul::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tabs li {
+  flex-shrink: 0;
+}
+
+.category-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.category-tabs a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 지금 고른 tab */
+.category-tabs a[aria-current='page'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

@@ -1,3 +1,5 @@
+const formatPrice = (value) => value.toLocaleString('ko-KR')
+
 // 상품 카드 하나: src/data/products.js 의 상품 하나(product)를 받아 보여 준다.
 // card 어디를 눌러도 onSelect 가 실행된다. 누른 버튼을 함께 넘겨서, 창이 닫힐 때 초점을 되돌린다. (이름 버튼의 누르는 영역을 card 전체로 넓혔다)
 // 이미지 오른쪽 아래 하트는 찜 버튼: 누를 때마다 찜하기 / 찜 취소가 바뀌고, 상세 창은 열리지 않는다.
@@ -34,10 +36,14 @@ function ProductCard({ product, liked, onToggleLike, onSelect }) {
             {name}
           </button>
         </h3>
-        {/* 할인가가 있으면 할인가, 없으면 정가를 보여 준다 */}
+        {/* 할인가가 있으면 정가(취소선) + 할인가 + 할인률, 없으면 정가만 보여 준다 */}
         <p className="product-card-price">
-          {(salePrice ?? price).toLocaleString('ko-KR')}
-          <span>원</span>
+          {salePrice && <del>{formatPrice(price)}원</del>}
+          <strong>
+            {formatPrice(salePrice ?? price)}
+            <span>원</span>
+          </strong>
+          {salePrice && <em>{Math.round((1 - salePrice / price) * 100)}%</em>}
         </p>
       </div>
     </article>

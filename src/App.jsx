@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home.jsx'
+import Products from './pages/Products.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
 import TopBanner from './components/TopBanner.jsx'
+import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import { products } from './data/products.js'
 
@@ -33,10 +36,16 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       {/* 모든 화면 맨 위(GNB 위)에 나온다 */}
       <TopBanner />
+      <Header likeCount={likedIds.length} />
       <Routes>
         <Route path="/" element={<Home likedIds={likedIds} onToggleLike={toggleLike} />} />
+        <Route
+          path="/products"
+          element={<Products likedIds={likedIds} onToggleLike={toggleLike} />}
+        />
       </Routes>
       {/* 모든 화면 맨 아래에 나온다 */}
       <Footer />

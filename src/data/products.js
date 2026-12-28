@@ -17,7 +17,7 @@ const productList = [
   // 주방
   { id: 'mug', name: '머그컵', category: '주방', price: 3000, salePrice: null, stock: 20, isNew: false, isBest: false, desc: '아침 커피부터 밤에 마시는 차까지 매일 쓰기 좋아요' },
   { id: 'spatula', name: '실리콘 주걱', category: '주방', price: 2000, salePrice: null, stock: 7, isNew: false, isBest: false, desc: '볶고 덜어 낼 때 두루 쓰는 주걱이에요' },
-  { id: 'food-container', name: '밀폐용기 3종', category: '주방', price: 5000, salePrice: 4000, stock: 8, isNew: false, isBest: true, desc: '남은 반찬과 식재료를 나눠 담기 좋아요' },
+  { id: 'food-container', name: '밀폐용기 3종', category: '주방', price: 6000, salePrice: 5000, stock: 8, isNew: false, isBest: true, desc: '남은 반찬과 식재료를 나눠 담기 좋아요' },
   { id: 'scrubber', name: '수세미 3개', category: '주방', price: 1000, salePrice: null, stock: 29, isNew: false, isBest: false, desc: '설거지할 때 하나씩 꺼내 쓰는 수세미예요' },
   { id: 'measuring-spoon', name: '계량스푼', category: '주방', price: 2000, salePrice: null, stock: 22, isNew: true, isBest: false, desc: '요리가 처음이어도 양념을 맞추기 쉬워요' },
   { id: 'glass-cup', name: '유리컵 2개', category: '주방', price: 3000, salePrice: null, stock: 13, isNew: false, isBest: false, desc: '혼자 쓸 때도, 친구가 놀러 왔을 때도 좋아요' },
@@ -31,7 +31,7 @@ const productList = [
   { id: 'non-slip-mat', name: '미끄럼방지 매트', category: '욕실', price: 3000, salePrice: null, stock: 3, isNew: false, isBest: false, desc: '물기 있는 욕실 바닥에 깔아 두는 매트예요' },
 
   // 문구
-  { id: 'spring-note', name: '스프링 노트', category: '문구', price: 1000, salePrice: null, stock: 28, isNew: false, isBest: true, desc: '할 일과 가계부를 가볍게 적기 좋은 노트예요' },
+  { id: 'spring-note', name: '스프링 노트', category: '문구', price: 1000, salePrice: null, stock: 28, isNew: false, isBest: false, desc: '할 일과 가계부를 가볍게 적기 좋은 노트예요' },
   { id: 'gel-pen', name: '젤펜 3색', category: '문구', price: 2000, salePrice: null, stock: 16, isNew: false, isBest: false, desc: '세 가지 색으로 메모를 나눠 적어요' },
   { id: 'sticky-notes', name: '포스트잇 세트', category: '문구', price: 1000, salePrice: null, stock: 23, isNew: false, isBest: false, desc: '잊기 쉬운 일을 적어 눈에 띄는 곳에 붙여요' },
   { id: 'desk-calendar', name: '탁상 달력', category: '문구', price: 4000, salePrice: 3000, stock: 9, isNew: false, isBest: false, desc: '책상 위에 두고 한 달 일정을 한눈에 봐요' },

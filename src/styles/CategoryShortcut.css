@@ -38,7 +38,7 @@
   background: none;
   font: inherit;
   color: var(--color-text);
-  cursor: pointer;
+  text-decoration: none;
 }
 
 .category-shortcut-icon {

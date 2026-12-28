@@ -1,0 +1,17 @@
+/* 상품 목록 화면의 제목 (tab 은 CategoryTabs.css, 개수와 card grid 는 ProductList.css) */
+.products-title {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+/* 넓은 화면 */
+@media (min-width: 768px) {
+  .products-title {
+    padding-top: var(--space-2xl);
+  }
+}

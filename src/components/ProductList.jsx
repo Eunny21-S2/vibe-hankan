@@ -3,9 +3,10 @@ import ProductCard from './ProductCard.jsx'
 import ProductModal from './ProductModal.jsx'
 import '../styles/ProductList.css'
 
-// 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품에 함께 쓴다.
+// 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품, 상품 목록 화면에 함께 쓴다.
+// countLabel 을 넣으면(상품 목록 화면) 제목 대신 '수납 6개'처럼 결과 개수를 보여 준다.
 // likedIds 는 찜한 상품 id 목록, onToggleLike 는 하트를 눌렀을 때 실행된다.
-function ProductList({ id, title, products, likedIds, onToggleLike }) {
+function ProductList({ id, title, countLabel, products, likedIds, onToggleLike }) {
   const titleId = `${id}-title`
   // 상세 창에 보여 줄 상품 (null 이면 창이 닫힌 상태)
   const [selected, setSelected] = useState(null)
@@ -25,9 +26,17 @@ function ProductList({ id, title, products, likedIds, onToggleLike }) {
   return (
     <section id={id} className="product-list" aria-labelledby={titleId}>
       <div className="product-list-inner">
-        <h2 id={titleId} className="product-list-title">
-          {title}
-        </h2>
+        {countLabel ? (
+          <h2 id={titleId} className="product-list-count">
+            {countLabel} <strong>{products.length}개</strong>
+          </h2>
+        ) : (
+          <h2 id={titleId} className="product-list-title">
+            {title}
+          </h2>
+        )}
+
+        {products.length === 0 && <p className="product-list-empty">준비 중인 상품입니다</p>}
 
         <ul className="product-grid">
           {products.map((item) => (

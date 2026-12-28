@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { heroSlides, HERO_INTERVAL } from '../data/heroSlides.js'
+import { getProductsPath } from '../data/menu.js'
 import '../styles/Hero.css'
 
 // 손가락을 옆으로 이만큼(px) 넘게 밀어야 넘긴 것으로 본다
@@ -94,9 +96,15 @@ function Hero() {
               {slide.titleAfter}
             </h2>
             <p className="hero-desc">{slide.desc}</p>
-            <button type="button" className="hero-button" onClick={() => goToSection(slide.target)}>
-              {slide.button}
-            </button>
+            {slide.tab ? (
+              <Link to={getProductsPath(slide.tab)} className="hero-button">
+                {slide.button}
+              </Link>
+            ) : (
+              <button type="button" className="hero-button" onClick={() => goToSection(slide.target)}>
+                {slide.button}
+              </button>
+            )}
           </div>
         ))}
       </div>

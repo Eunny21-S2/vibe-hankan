@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.js'
+import { getProductsPath, productTabs } from '../data/menu.js'
 import '../styles/CategoryShortcut.css'
 
 // 카테고리 아이콘: 외부 서비스 없이 간단한 SVG 로 직접 그림
@@ -32,7 +34,10 @@ const icons = {
   ),
 }
 
-// 화면이 아직 없어서 카테고리 버튼은 눌러도 이동하지 않는다.
+// 카테고리 이름이 같은 tab 을 찾아 상품 목록 화면의 주소를 만든다
+const getCategoryPath = (name) => getProductsPath(productTabs.find((menu) => menu.label === name).id)
+
+// 누르면 상품 목록 화면에서 그 카테고리 tab 이 열린다.
 function CategoryShortcut() {
   return (
     <section className="category-shortcut" aria-labelledby="category-shortcut-title">
@@ -44,7 +49,7 @@ function CategoryShortcut() {
         <ul className="category-shortcut-list">
           {categories.map((item) => (
             <li key={item.name}>
-              <button type="button" className="category-shortcut-item">
+              <Link to={getCategoryPath(item.name)} className="category-shortcut-item">
                 <span
                   className="category-shortcut-icon"
                   style={{ backgroundColor: item.color }}
@@ -55,7 +60,7 @@ function CategoryShortcut() {
                 </span>
                 <span className="category-shortcut-name">{item.name}</span>
                 <span className="category-shortcut-desc">{item.desc}</span>
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

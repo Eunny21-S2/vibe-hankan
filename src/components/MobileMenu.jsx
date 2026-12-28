@@ -1,15 +1,11 @@
-import { utilMenu, categoryMenu } from '../data/menu.js'
+import { Link } from 'react-router-dom'
+import { utilMenu, categoryMenu, getProductsPath } from '../data/menu.js'
 import '../styles/MobileMenu.css'
 
 // 휴대폰용 서랍(drawer) 메뉴: 위에 카테고리, 아래에 유틸 메뉴.
 // 서랍 안, 바깥 어두운 곳, X 중 어디를 눌러도 닫힌다. (Esc 키로도 닫힌다)
-function MobileMenu({ dialogRef, onSelect }) {
+function MobileMenu({ dialogRef }) {
   const close = () => dialogRef.current?.close()
-
-  const select = (label) => {
-    close()
-    onSelect(label)
-  }
 
   return (
     <dialog ref={dialogRef} className="mobile-menu" aria-label="전체 메뉴" onClick={close}>
@@ -21,11 +17,13 @@ function MobileMenu({ dialogRef, onSelect }) {
 
       <nav aria-label="카테고리 메뉴">
         <ul className="mobile-menu-category">
-          {categoryMenu.map((label) => (
-            <li key={label}>
-              <button type="button" onClick={() => select(label)}>
-                {label}
-              </button>
+          {categoryMenu.map((menu) => (
+            <li key={menu.label}>
+              {menu.id ? (
+                <Link to={getProductsPath(menu.id)}>{menu.label}</Link>
+              ) : (
+                <button type="button">{menu.label}</button>
+              )}
             </li>
           ))}
         </ul>

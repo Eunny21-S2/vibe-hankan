@@ -1,22 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import MobileMenu from './MobileMenu.jsx'
-import { utilMenu, categoryMenu } from '../data/menu.js'
-import { NEW_PRODUCT_ID, PRODUCT_LIST_ID } from '../data/sections.js'
+import { utilMenu, categoryMenu, getProductsPath } from '../data/menu.js'
 import '../styles/Header.css'
 
-// 메인 화면에 섹션이 있는 메뉴: 누르면 그 섹션으로 부드럽게 이동한다.
-const sectionIds = {
-  베스트: PRODUCT_LIST_ID,
-  신상품: NEW_PRODUCT_ID,
-}
-
-const goToSection = (label) => {
-  document
-    .getElementById(sectionIds[label])
-    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-// 나머지 메뉴와 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
+// 로고는 메인으로, 카테고리 메뉴는 상품 목록 화면의 tab 으로 이동한다.
+// 유틸 메뉴와 아이콘은 화면이 아직 없어서 눌러도 이동하지 않는다.
 // likeCount 는 찜한 상품 개수
 function Header({ likeCount }) {
   const [scrolled, setScrolled] = useState(false)
@@ -61,17 +50,19 @@ function Header({ likeCount }) {
 
         {/* 메인 줄: 로고 / 카테고리 / 아이콘 */}
         <div className="header-main header-inner">
-          <button type="button" className="header-logo">
+          <Link to="/" className="header-logo" aria-label="한칸살림 메인으로">
             한칸<span>살림</span>
-          </button>
+          </Link>
 
           <nav className="header-category" aria-label="카테고리 메뉴">
             <ul>
-              {categoryMenu.map((label) => (
-                <li key={label}>
-                  <button type="button" onClick={() => goToSection(label)}>
-                    {label}
-                  </button>
+              {categoryMenu.map((menu) => (
+                <li key={menu.label}>
+                  {menu.id ? (
+                    <Link to={getProductsPath(menu.id)}>{menu.label}</Link>
+                  ) : (
+                    <button type="button">{menu.label}</button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -117,7 +108,7 @@ function Header({ likeCount }) {
         </div>
       </header>
 
-      <MobileMenu dialogRef={menuRef} onSelect={goToSection} />
+      <MobileMenu dialogRef={menuRef} />
     </>
   )
 }
