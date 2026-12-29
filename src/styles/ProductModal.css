@@ -94,11 +94,12 @@ html:has(.product-modal[open]) {
 }
 
 .product-modal-badge.is-new {
-  background: var(--color-sub-2);
+  background: var(--color-sub-1);
 }
 
 .product-modal-badge.is-best {
-  background: var(--color-sub-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .product-modal-name {

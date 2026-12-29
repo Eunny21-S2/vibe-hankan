@@ -5,8 +5,8 @@
   --color-primary: #3b7dd8; /* 주 색: 로고, 버튼, 강조 글자 */
   --color-secondary: #e1eeff; /* 보조 색: 배지, 연한 배경 */
   --color-bg: #fafbfd; /* 배경 색 */
-  --color-accent: #e85d75; /* 강조 색: 찜·장바구니 숫자 */
-  --color-sub-1: #fff3b0; /* Sub-Point 1: 카테고리 동그라미(수납) */
+  --color-accent: #e85d75; /* 강조 색: 찜·장바구니 숫자, BEST badge */
+  --color-sub-1: #fff3b0; /* Sub-Point 1: 카테고리 동그라미(수납), NEW badge */
   --color-sub-2: #d4f5e9; /* Sub-Point 2: 카테고리 동그라미(욕실) */
 
   /* 주 색을 조금 어둡게: 버튼에 마우스를 올렸을 때 */
@@ -19,6 +19,7 @@
   /* ---------- 시안에 없는 색 (기존 값 그대로) ---------- */
   --color-surface: #fff; /* 상품 card처럼 배경 위에 올라가는 면 */
   --color-on-primary: #fff; /* 주 색 위의 글자 */
+  --color-on-accent: #fff; /* 강조 색 위의 글자 */
   --color-text: #222;
   --color-text-sub: #444;
   --color-text-muted: #888;

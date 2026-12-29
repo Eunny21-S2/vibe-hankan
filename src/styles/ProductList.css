@@ -172,11 +172,12 @@
 }
 
 .product-card-badge.is-new {
-  background: var(--color-sub-2);
+  background: var(--color-sub-1);
 }
 
 .product-card-badge.is-best {
-  background: var(--color-sub-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* 품절: 사진 전체를 덮는 어두운 막과 가운데 글씨 (하트는 막 위에 보인다) */
