@@ -6,6 +6,8 @@ import '../styles/ProductList.css'
 
 // 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품, 상품 목록 화면에 함께 쓴다.
 // countLabel 을 넣으면(상품 목록 화면) 제목 대신 '수납 6개'처럼 결과 개수를 보여 준다.
+// totalCount 는 개수로 보여 줄 숫자. 상품을 페이지로 나눴을 때 조건에 맞는 전체 개수를 넣는다.
+// pagination 을 넣으면 card grid 아래에 보여 준다.
 // sortSelect 를 넣으면 개수와 같은 줄 오른쪽(card grid 오른쪽 위)에 보여 준다.
 // emptyText 는 보여 줄 상품이 없을 때의 문구, onReset 을 넣으면 그 아래에 '조건 지우기' 버튼을 보여 준다.
 // moreTo 에 주소를 넣으면 제목 오른쪽에 '더 보기 >' 링크를 보여 준다.
@@ -17,7 +19,9 @@ function ProductList({
   countLabel,
   sortSelect,
   products,
-  emptyText = '준비 중인 상품입니다',
+  totalCount = products.length,
+  pagination,
+  emptyText = '준비 중인 상품이에요',
   onReset,
   moreTo,
   tinted = false,
@@ -48,7 +52,7 @@ function ProductList({
         {countLabel ? (
           <div className="product-list-bar">
             <h2 id={titleId} className="product-list-count">
-              {countLabel} <strong>{products.length}개</strong>
+              {countLabel} <strong>{totalCount}개</strong>
             </h2>
             {sortSelect}
           </div>
@@ -88,6 +92,8 @@ function ProductList({
             </li>
           ))}
         </ul>
+
+        {pagination}
       </div>
 
       {selected && <ProductModal product={selected} onClose={handleClose} />}

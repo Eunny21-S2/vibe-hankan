@@ -1,3 +1,5 @@
+import { DEFAULT_SORT_ID } from './sortOptions.js'
+
 // GNB 메뉴 목록 (docs/brief.md 7번 GNB 기획 기준)
 // 관리자 메뉴는 footer 에 있다.
 
@@ -28,13 +30,14 @@ export const productTabs = [
 // '1,000원 코너'는 전체 tab 에서 가격대 1,000원을 고른 화면이다. priceId 는 data/priceRanges.js 의 id
 export const categoryMenu = [...productTabs, { id: 'all', label: '1,000원 코너', priceId: '1000' }]
 
-// tab, 정렬, 가격대의 id 로 상품 목록 화면의 주소를 만든다
-// (처음 상태인 '전체'와 '기본순'은 주소에 쓰지 않는다)
-export const getProductsPath = (id, { sortId = 'default', priceId = 'all' } = {}) => {
+// tab, 정렬, 가격대의 id 와 페이지 번호로 상품 목록 화면의 주소를 만든다
+// (처음 상태인 '전체', '낮은 가격순', 1페이지는 주소에 쓰지 않는다)
+export const getProductsPath = (id, { sortId = DEFAULT_SORT_ID, priceId = 'all', page = 1 } = {}) => {
   const params = new URLSearchParams()
   if (id !== 'all') params.set('tab', id)
-  if (sortId !== 'default') params.set('sort', sortId)
+  if (sortId !== DEFAULT_SORT_ID) params.set('sort', sortId)
   if (priceId !== 'all') params.set('price', priceId)
+  if (page > 1) params.set('page', page)
   return params.size > 0 ? `/products?${params}` : '/products'
 }
 

@@ -67,7 +67,7 @@ function ProductModal({ product, onClose }) {
             {stock === 0 && <span className="product-modal-sold-out">품절</span>}
           </p>
           <p className="product-modal-desc">{desc}</p>
-          {stock > 0 && <p className="product-modal-stock">재고 {stock}개</p>}
+          {stock > 0 && <p className="product-modal-stock">{stock}개 남았어요</p>}
         </div>
       </div>
     </dialog>

@@ -31,7 +31,7 @@ function ProductSearch({ value, onChange }) {
           ref={inputRef}
           type="search"
           aria-label="상품 검색"
-          placeholder="상품명을 입력하세요"
+          placeholder="상품명을 입력해 보세요"
           autoComplete="off"
           value={value}
           onChange={(event) => onChange(event.target.value)}

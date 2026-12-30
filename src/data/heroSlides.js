@@ -1,4 +1,4 @@
-// hero 슬라이드 3장의 배경 사진과 문구
+// hero 슬라이드 3장의 배경 사진과 문구 (말투는 docs/brief.md 의 컨셉 기준: 짧은 '~해요'체, 가격 먼저)
 // image 는 public 폴더 기준 경로 (화면에서 배포 주소 BASE_URL 을 앞에 붙인다)
 // imageY 는 사진에서 보여 줄 세로 위치 (0% 맨 위, 50% 가운데, 100% 맨 아래 / 없으면 가운데)
 // 제목은 두 줄로 보여 준다: 첫 줄 titleTop / 둘째 줄 titleBefore + titleStrong(강조) + titleAfter
@@ -8,11 +8,11 @@ export const heroSlides = [
   {
     id: 1,
     image: 'images/hero/hero-1.png',
-    titleTop: '떨어진 살림,',
+    titleTop: '떨어진 생활용품,',
     titleBefore: '',
-    titleStrong: '한 칸씩',
-    titleAfter: ' 빠르게 채워요',
-    desc: '1,000~5,000원 생활잡화를 휴대폰으로 골라 담는 동네 생활잡화점',
+    titleStrong: '1,000원',
+    titleAfter: '부터 담아요',
+    desc: '1,000~5,000원 생활잡화를 파는 동네 가게예요',
     button: '상품 보러가기',
     tab: 'all',
   },
@@ -23,7 +23,7 @@ export const heroSlides = [
     titleBefore: '',
     titleStrong: '새 살림',
     titleAfter: '이 들어왔어요',
-    desc: '지하철에서 1분, 새로 온 생활잡화를 확인해보세요',
+    desc: '1,000원부터 있어요. 가볍게 둘러보세요.',
     button: '신상품 보러가기',
     tab: 'new',
   },
@@ -31,12 +31,12 @@ export const heroSlides = [
     id: 3,
     image: 'images/hero/hero-3.png',
     imageY: '63%', // 책상 위 물건이 배너 아래쪽에 오게
-    titleTop: '천 원으로',
-    titleBefore: '채우는 ',
-    titleStrong: '한 칸',
-    titleAfter: '',
-    desc: '떨어진 생활용품 채워줄 1,000원짜리만 모아봤어요',
-    button: '1,000원 코너 보러가기',
+    titleTop: '수세미도',
+    titleBefore: '',
+    titleStrong: '1,000원',
+    titleAfter: '이에요',
+    desc: '1,000원 상품만 한곳에 모았어요.',
+    button: '1,000원짜리 고르기',
     tab: 'all',
     priceId: '1000',
   },
