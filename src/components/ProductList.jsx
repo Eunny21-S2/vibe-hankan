@@ -1,7 +1,5 @@
-import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from './ProductCard.jsx'
-import ProductModal from './ProductModal.jsx'
 import '../styles/ProductList.css'
 
 // 상품 card grid 섹션. 제목(title)과 상품 목록(products)만 바꿔서 베스트, 신상품, 상품 목록 화면에 함께 쓴다.
@@ -12,7 +10,9 @@ import '../styles/ProductList.css'
 // emptyText 는 보여 줄 상품이 없을 때의 문구, onReset 을 넣으면 그 아래에 '조건 지우기' 버튼을 보여 준다.
 // moreTo 에 주소를 넣으면 제목 오른쪽에 '더 보기 >' 링크를 보여 준다.
 // tinted 를 넣으면 섹션 배경을 연한 보조 색으로 칠한다. (메인 화면에서 앞뒤 섹션과 구분)
+// status 는 상품 불러오기 상태('loading' / 'ready' / 'error'). 실패하면 '다시 시도' 버튼이 나오고, 누르면 onRetry 가 실행된다.
 // likedIds 는 찜한 상품 id 목록, onToggleLike 는 하트를 눌렀을 때 실행된다.
+// onSelect 는 card 를 눌렀을 때 실행된다. 상품 id 와 누른 버튼을 넘긴다. (상세 창은 App.jsx 가 연다)
 function ProductList({
   id,
   title,
@@ -25,26 +25,15 @@ function ProductList({
   onReset,
   moreTo,
   tinted = false,
+  status,
+  onRetry,
   likedIds,
   onToggleLike,
+  onSelect,
 }) {
   const titleId = `${id}-title`
   // 제목이 있으면 메인 화면의 섹션, 개수가 있으면 상품 목록 화면
   const className = `product-list${countLabel ? '' : ' is-section'}${tinted ? ' is-tinted' : ''}`
-  // 상세 창에 보여 줄 상품 (null 이면 창이 닫힌 상태)
-  const [selected, setSelected] = useState(null)
-  // 눌렀던 card 의 버튼 (창이 닫히면 여기로 초점을 되돌린다)
-  const triggerRef = useRef(null)
-
-  const openModal = (item, trigger) => {
-    triggerRef.current = trigger
-    setSelected(item)
-  }
-
-  const handleClose = () => {
-    setSelected(null)
-    triggerRef.current?.focus({ preventScroll: true })
-  }
 
   return (
     <section id={id} className={className} aria-labelledby={titleId}>
@@ -52,7 +41,7 @@ function ProductList({
         {countLabel ? (
           <div className="product-list-bar">
             <h2 id={titleId} className="product-list-count">
-              {countLabel} <strong>{totalCount}개</strong>
+              {countLabel} {status === 'ready' && <strong>{totalCount}개</strong>}
             </h2>
             {sortSelect}
           </div>
@@ -69,7 +58,22 @@ function ProductList({
           </div>
         )}
 
-        {products.length === 0 && (
+        {status === 'loading' && (
+          <div className="product-list-empty" role="status">
+            <p>상품을 불러오는 중이에요</p>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="product-list-empty" role="alert">
+            <p>상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요</p>
+            <button type="button" onClick={onRetry}>
+              다시 시도
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && products.length === 0 && (
           <div className="product-list-empty">
             <p>{emptyText}</p>
             {onReset && (
@@ -87,7 +91,7 @@ function ProductList({
                 product={item}
                 liked={likedIds.includes(item.id)}
                 onToggleLike={() => onToggleLike(item.id)}
-                onSelect={(trigger) => openModal(item, trigger)}
+                onSelect={(trigger) => onSelect(item.id, trigger)}
               />
             </li>
           ))}
@@ -95,8 +99,6 @@ function ProductList({
 
         {pagination}
       </div>
-
-      {selected && <ProductModal product={selected} onClose={handleClose} />}
     </section>
   )
 }

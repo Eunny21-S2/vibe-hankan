@@ -8,7 +8,6 @@ import ProductSearch from '../components/ProductSearch.jsx'
 import SortSelect from '../components/SortSelect.jsx'
 import { getProductsPath, productTabs } from '../data/menu.js'
 import { priceRanges } from '../data/priceRanges.js'
-import { products } from '../data/products.js'
 import { DEFAULT_SORT_ID, getSalePrice, sortOptions } from '../data/sortOptions.js'
 import '../styles/Products.css'
 
@@ -27,7 +26,8 @@ const simplify = (text) => text.replace(/\s/g, '').toLowerCase()
 
 // 상품 목록 화면: 제목 → 카테고리 tab → 검색창과 가격대 → 결과 개수와 정렬 → card grid → 페이지 번호
 // 고른 tab, 정렬, 가격대, 페이지는 주소(예: /products?sort=high&price=2000&page=2)에 남아서 새로고침해도 유지된다.
-function Products({ likedIds, onToggleLike }) {
+// products 는 불러온 상품 전체. listProps 는 card grid 에 그대로 넘겨주는 것 (불러오기 상태, 찜, 상세 창 열기)
+function Products({ products, ...listProps }) {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   // 검색어는 주소가 아니라 여기에 둔다. 주소에 두면 늦게 바뀌어서 한글이 깨져 입력될 수 있다.
@@ -103,9 +103,7 @@ function Products({ likedIds, onToggleLike }) {
         <ProductSearch value={keyword} onChange={changeKeyword} />
         <PriceFilter value={priceRange.id} onChange={changePrice} />
       </div>
-      {/* key: tab 이나 페이지가 바뀌면 열려 있던 상세 창을 닫는다 */}
       <ProductList
-        key={`${tab.id}-${page}`}
         id="products"
         countLabel={countLabel}
         sortSelect={<SortSelect value={sort.id} onChange={changeSort} />}
@@ -114,8 +112,7 @@ function Products({ likedIds, onToggleLike }) {
         pagination={<Pagination page={page} pageCount={pageCount} getPath={getPagePath} />}
         emptyText={emptyText}
         onReset={hasPrice ? resetFilters : undefined}
-        likedIds={likedIds}
-        onToggleLike={onToggleLike}
+        {...listProps}
       />
     </main>
   )

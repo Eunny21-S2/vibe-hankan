@@ -93,6 +93,7 @@
 
 .product-list-empty p {
   margin: 0;
+  word-break: keep-all; /* 단어 중간에서 줄이 바뀌지 않게 */
 }
 
 /* 조건 지우기 */
