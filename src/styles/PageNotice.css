@@ -25,6 +25,7 @@
   margin: 0;
   color: var(--color-text-sub);
   font-size: var(--text-md);
+  word-break: keep-all;
 }
 
 .page-notice-button {

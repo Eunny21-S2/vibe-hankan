@@ -1,0 +1,278 @@
+/* 장바구니 화면 */
+.cart {
+  max-width: var(--content-width);
+  min-height: 75vh; /* 상품이 적어도 footer 가 화면 중간으로 올라오지 않게 */
+  margin: 0 auto;
+  padding: var(--space-lg) var(--content-side) var(--space-section);
+}
+
+.cart-title {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.cart-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 담은 상품 하나: 사진 | 이름과 가격 | 삭제, 그 아래 줄에 수량(왼쪽)과 금액(오른쪽) */
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.cart-item-media {
+  position: relative;
+  overflow: hidden;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+}
+
+.cart-item-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 품절: 사진 위에 어두운 막과 글씨 (상품 card 와 같은 모양) */
+.cart-item-sold-out {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-overlay);
+  color: var(--color-on-overlay);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.cart-item-body {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.cart-item-body p {
+  margin: 0;
+}
+
+.cart-item-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--text-md);
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+/* 상품명을 누르면 상세 창이 열린다 */
+.cart-item-name button {
+  padding: var(--space-xs) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  word-break: inherit;
+  cursor: pointer;
+}
+
+.cart-item-name button:hover {
+  color: var(--color-primary);
+}
+
+.cart-item-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cart-item-price del {
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+}
+
+.cart-item-stock {
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+  word-break: keep-all;
+}
+
+.cart-item-stock.is-low {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.cart-item-remove {
+  align-self: start;
+  min-width: 44px;
+  min-height: 44px;
+  margin: calc(var(--space-sm) * -1) calc(var(--space-sm) * -1) 0 0; /* 글자가 card 모서리 여백에 맞게 */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-sub);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cart-item-remove:hover {
+  color: var(--color-primary);
+}
+
+.cart-item-bottom {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.cart-item-amount {
+  font-size: var(--text-price);
+  font-weight: 800;
+}
+
+/* 상품 금액 합계, 배송비 안내, 주문하기 */
+.cart-summary {
+  margin-top: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: 16px;
+  background: var(--color-secondary-light);
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: 0;
+  font-weight: 700;
+}
+
+.cart-total strong {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.cart-shipping {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+  word-break: keep-all;
+}
+
+.cart-order {
+  margin-top: var(--space-md);
+}
+
+.cart-order-button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cart-order-button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.cart-order-button:disabled {
+  background: var(--color-border);
+  color: var(--color-text-sub);
+  cursor: default;
+}
+
+/* 휴대폰: 주문하기 버튼을 화면 아래에 고정 */
+@media (max-width: 767px) {
+  .cart-page {
+    --toast-bottom: 89px; /* 고정된 줄(73px) 바로 위 */
+  }
+
+  .cart-order {
+    position: fixed;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: var(--space-sm) var(--content-side);
+    border-top: 1px solid var(--color-border-light);
+    background: var(--color-surface);
+  }
+
+  /* 고정된 줄이 footer 를 가리지 않게 그만큼 비워 둔다 (주문하기 버튼이 있을 때만) */
+  body:has(.cart-order) {
+    padding-bottom: 73px; /* 선 1 + 위아래 여백 24 + 버튼 48 */
+  }
+}
+
+/* 넓은 화면: 사진 | 이름과 가격 | 수량 | 금액 | 삭제를 한 줄에 */
+@media (min-width: 768px) {
+  .cart-item {
+    grid-template-columns: 96px 1fr auto 100px auto;
+    column-gap: var(--space-lg);
+  }
+
+  .cart-item-bottom {
+    display: contents;
+  }
+
+  .cart-item-bottom .quantity-select {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .cart-item-amount {
+    grid-row: 1;
+    grid-column: 4;
+    text-align: right;
+  }
+
+  .cart-item-remove {
+    grid-column: 5;
+    align-self: center;
+    margin: 0;
+  }
+
+  .cart-order {
+    width: 300px;
+    margin-left: auto;
+  }
+}
+
+/* 링크 모양 버튼(page-notice-button)을 진짜 버튼에 쓸 때 */
+.cart-retry {
+  border: 0;
+  font-family: var(--font-body);
+  cursor: pointer;
+}

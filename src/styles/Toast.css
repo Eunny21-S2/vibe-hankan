@@ -1,0 +1,50 @@
+/* 화면 아래에 잠깐 나오는 안내. --toast-bottom 으로 높이를 바꿀 수 있다 */
+.toast {
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  bottom: var(--toast-bottom, var(--space-xl));
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--content-side);
+  pointer-events: none; /* 뒤에 있는 버튼을 가리지 않게 */
+}
+
+.toast p {
+  display: flex;
+  flex-wrap: wrap; /* 좁은 휴대폰에서 문구가 길면 링크를 다음 줄로 */
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-md);
+  margin: 0;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: 24px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.toast span {
+  padding: var(--space-xs) 0;
+}
+
+.toast a,
+.toast button {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* 손가락으로 누르기 쉽게 */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  pointer-events: auto;
+  cursor: pointer;
+}

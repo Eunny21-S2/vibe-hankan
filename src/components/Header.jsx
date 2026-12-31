@@ -10,9 +10,16 @@ import '../styles/Header.css'
 // 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
 // 찜 아이콘은 마이페이지로, 장바구니 아이콘은 장바구니 화면으로 이동한다.
 // 지금 보고 있는 화면의 메뉴는 aria-current 를 붙여 주 색으로 보여 준다.
-// likeCount 는 찜한 상품 개수
-function Header({ likeCount }) {
+// likeCount 는 찜한 상품 개수, cartCount 는 장바구니에 담은 전체 수량
+function Header({ likeCount, cartCount }) {
   const [scrolled, setScrolled] = useState(false)
+  // 장바구니 숫자가 바뀌면 그때부터 bounce 를 켠다 (사이트를 처음 열 때는 움직이지 않게)
+  const [lastCartCount, setLastCartCount] = useState(cartCount)
+  const [bounce, setBounce] = useState(false)
+  if (cartCount !== lastCartCount) {
+    setLastCartCount(cartCount)
+    setBounce(true)
+  }
   const headerRef = useRef(null)
   const menuRef = useRef(null)
   const { pathname, search } = useLocation()
@@ -88,13 +95,16 @@ function Header({ likeCount }) {
               <span className="header-count" aria-hidden="true">{likeCount}</span>
             </Link>
 
-            <Link to="/cart" className="header-icon" aria-label="장바구니 0개">
+            <Link to="/cart" className="header-icon" aria-label={`장바구니 ${cartCount}개`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 4h2l2.4 11h10.2L20 8H6.2" />
                 <circle cx="9" cy="19.5" r="1.5" />
                 <circle cx="17" cy="19.5" r="1.5" />
               </svg>
-              <span className="header-count" aria-hidden="true">0</span>
+              {/* key: 숫자가 바뀔 때마다 새로 그려서 움직임이 한 번씩 나오게 한다 */}
+              <span key={cartCount} className={`header-count${bounce ? ' is-bounce' : ''}`} aria-hidden="true">
+                {cartCount}
+              </span>
             </Link>
 
             {/* 휴대폰에서만 보이는 햄버거 버튼 */}

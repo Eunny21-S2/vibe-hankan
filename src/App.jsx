@@ -15,6 +15,7 @@ import TopBanner from './components/TopBanner.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ProductModal from './components/ProductModal.jsx'
+import { useCart } from './lib/useCart.js'
 import { useProducts } from './lib/useProducts.js'
 
 // 찜 목록을 브라우저(local storage)에 기억할 때 쓰는 이름
@@ -36,6 +37,8 @@ const loadLikedIds = () => {
 function App() {
   // 상품은 여기서 한 번만 불러와서 모든 화면이 같이 쓴다
   const { products, status, retry } = useProducts()
+  // 장바구니. 헤더 숫자, 상세 창, 장바구니 화면이 같이 쓴다
+  const { cartItems, cartCount, addToCart, changeQuantity, removeFromCart } = useCart({ products, status })
   const { pathname, search } = useLocation()
   const navigate = useNavigate()
   // 찜한 상품의 id 목록. 헤더 숫자와 모든 상품 card 가 이 목록을 같이 쓴다. (처음에는 비어 있음)
@@ -95,11 +98,23 @@ function App() {
       <ScrollToTop />
       {/* 모든 화면 맨 위(GNB 위)에 나온다 */}
       <TopBanner />
-      <Header likeCount={likeCount} />
+      <Header likeCount={likeCount} cartCount={cartCount} />
       <Routes>
         <Route path="/" element={<Home {...productProps} />} />
         <Route path="/products" element={<Products {...productProps} />} />
-        <Route path="/cart" element={<Cart />} />
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              items={cartItems}
+              status={status}
+              onRetry={retry}
+              onChangeQuantity={changeQuantity}
+              onRemove={removeFromCart}
+              onSelect={openProduct}
+            />
+          }
+        />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/orderdone" element={<OrderDone />} />
         <Route path="/login" element={<Login />} />
@@ -111,7 +126,7 @@ function App() {
       </Routes>
       {/* 모든 화면 맨 아래에 나온다 */}
       <Footer />
-      {selected && <ProductModal product={selected} onClose={closeProduct} />}
+      {selected && <ProductModal product={selected} onAddToCart={addToCart} onClose={closeProduct} />}
     </>
   )
 }
